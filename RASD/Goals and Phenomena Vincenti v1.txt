@@ -1,0 +1,61 @@
+Vincenti Gabriele
+
+GOALS:
+
+	G1: RacePulse platform stores persistently data about historical and live F1 racing sessions.
+	
+	G2: RacePulse platform makes all data or subsets of data available to consumers.
+	
+	G3: RacePulse platform provides requested data through a GUI or through an API.
+	
+	G4: RacePulse platform delivers at least 95% of live race information to interested consumers within 2 seconds of reception, and critical race-control events within 1 second.
+	
+	G5: RacePulse platform prioritizes short delays over silent data loss during temporary workload peaks.
+	
+	G6: RacePulse platform retains detailed race information for at least five years.
+	
+	G7: RacePulse platform returns the first results of historical information queries within 3 seconds for standard requests.
+	
+	G8: RacePulse platform maintains 99.9% availability for services distributing live race information during an active F1 racing session.
+
+WORLD PHENOMENA:
+
+	WP1: F1 cars accelerate, brake, change gears, and move around the physical circuit during a racing session.
+	
+	WP2: Race control authorities issue flags and deploy the safety car in response to real-world track events.
+	
+	WP3: The weather conditions fluctuate physically at the circuit during the race.
+
+SHARED PHENOMENA:
+	WORLD CONTROLLED:
+
+		SP1: Consumers create an account on the RacePulse platform.
+	
+		SP2: Consumers log into their accounts on the RacePulse platform.
+	
+		SP3: Consumers submit requests to subscribe to specific subsets of live data or to query historical data.
+	
+		SP4: Consumers select their preferred delivery method, GUI or API, to receive the data.
+	
+		SP5: OpenF1, the external data provider, transmits historical and live telemetry, location, and event data to the system.
+	
+		SP6: Consumers disconnect from the RacePulse platform.
+
+	MACHINE CONTROLLED:
+	
+		SP7: The system confirms successful account creation, authentication, or configuration updates to the consumers.
+	
+		SP8: The system exposes data to consumers through a GUI and an API.
+	
+		SP9: The system retrieves and transmits historical data results to consumers upon request.
+		
+		SP10: The system continuously routes and delivers live telemetry, lap times, and race-control events to the specific consumers subscribed to them.
+	
+VOCABULARY:
+	F1:  Formula 1
+	GUI: Graphical User Interface
+	API: Application Programming Interface
+	
+
+
+
