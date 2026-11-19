@@ -3,6 +3,7 @@ People and entities can access the data they need about whatever f1 race, live o
 they are interested in
 
 World phenomena:
+- A f1 race is held
 - A person or entity replays a race using the data he gathered
 - A person or entity consumes detailed telemetry concerning selected cars
 - A person or entity inspects the evolution of a driver's position during multiple races
@@ -17,3 +18,6 @@ Shared phenomena:
 - A person or entity indicates to RacePulse which information he is interested in receiving
 - A person or entity gets from RacePulse the information he is interested in receiving
 - A person or entity disconnects from RacePulse
+
+Terminology:
+f1 = Formula 1
