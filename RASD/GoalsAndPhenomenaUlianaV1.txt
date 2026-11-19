@@ -1,0 +1,18 @@
+Goal: 
+People and entities can access the data they need about whatever f1 race, live or historical,
+they are interested in
+
+World phenomena:
+- A person or entity replays a race using the data he gathered
+- A person or entity consumes detailed telemetry concerning selected cars
+- A person or entity inspects the evolution of a driver's position during multiple races
+- A person or entity compares lap times
+- A person or entity retrieves the weather conditions at a particular point in a race
+- A person or entity analyzes telemetry produced during selected laps
+- A person or entity uses in some other way the data he gathered about one, or some f1 races
+
+Shared phenomena:
+- A person or entity connects to RacePulse via GUI
+- A person or entity connects to RacePulse via API
+- A person or entity indicates to RacePulse which information he is interested in receiving
+- A person or entity gets from RacePulse the information he is interested in receiving
