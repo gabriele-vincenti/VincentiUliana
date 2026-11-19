@@ -21,3 +21,5 @@ Shared phenomena:
 
 Terminology:
 f1 = Formula 1
+GUI = Graphical User Interface
+API = Application Programming Interface
