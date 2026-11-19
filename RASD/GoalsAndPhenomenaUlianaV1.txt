@@ -16,3 +16,4 @@ Shared phenomena:
 - A person or entity connects to RacePulse via API
 - A person or entity indicates to RacePulse which information he is interested in receiving
 - A person or entity gets from RacePulse the information he is interested in receiving
+- A person or entity disconnects from RacePulse
