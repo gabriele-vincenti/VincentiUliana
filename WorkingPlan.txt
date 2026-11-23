@@ -1,10 +1,15 @@
 16/11/2026 
 The team met and came up with the first assignments:
     Alberto: Creation of the basic structure of the RASD latex file, autonomous analysis
-    of the problem and creation of .txt file containing a personal first informal model of the phenomena,
-    the goals, the domain assumptions and the requirements in natural language.
+    of the problem and creation of .txt file containing a personal first informal model of
+    the goals and phenomena in natural language.
     Gabriele: Autonomous analysis of the problem and creation of .txt file containing
-    a personal first informal model of the phenomena, the goals, the domain assumptions
-    and the requirements in natural language.
+    a personal first informal model of the goals and phenomena in natural language.
 The two personal models created in this first phase will be discussed and merged in the next meeting
 into a first "official" natural language model of the goals and the phenomena.
+
+19/11/2026
+The team met, discussed and merged the two personal models into a first "official" natural language model of the goals and the phenomena (version 1).
+
+23/11/2026
+The team met and refined the "official" natural language model of the goals and the phenomena (version 2).
