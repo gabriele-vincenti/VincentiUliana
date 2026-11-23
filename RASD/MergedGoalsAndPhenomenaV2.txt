@@ -1,0 +1,54 @@
+Goal: 
+People and entities can access the data they need about whatever F1 race, live or historical,
+they are interested in
+
+World phenomena:
+- A F1 meeting starts
+- A starting grid is defined for a F1 race
+- A F1 race starts
+- A F1 car accelerates
+- A F1 car change gears
+- A F1 car overtakes another F1 car
+- A F1 car brakes
+- A F1 car terminates a sector
+- A F1 car terminates a lap
+- A radio exchange between a F1 driver and his team occurs
+- A F1 car goes through the pit lane
+- Weather conditions change
+- A race control authority issues a flag (yellow, red, or checkered)
+- A safety car gets deployed
+- A F1 race ends
+- A F1 meeting ends
+- A person or entity replays a race using the data he gathered
+- A person or entity consumes detailed telemetry concerning selected cars
+- A person or entity inspects the evolution of a driver's position during multiple races
+- A person or entity compares lap times
+- A person or entity retrieves the weather conditions at a particular point in a race
+- A person or entity analyzes telemetry produced during selected laps
+- A person or entity uses in some other way the data he gathered about one, or some F1 races
+
+World controlled shared phenomena:
+- A person or entity connects to the RacePulse's GUI homepage
+- A person or entity creates a free account via GUI
+- A person or entity creates a paid account through successful payment via GUI
+- A person or entity accesses an account via GUI
+- A person or entity with a free account, through successful payment, upgrades his account to a paid account via GUI
+- A person or entity disconnects from his account via GUI
+- A person or entity logged in with a paid account sends a request to RacePulse indicating which information (historical or live) he is interested in receiving via GUI
+- A person or entity logged in with a free account sends a request to RacePulse indicating which information (only historical) he is interested in receiving via GUI
+- A person or entity with a paid account sends a request to RacePulse indicating which information (historical or live) he is interested in receiving via API including his account credentials in the request
+- A person or entity with a free account sends a request to RacePulse indicating which information (only historical) he is interested in receiving via API including his account credentials in the request
+- OpenF1, the external data provider, transmits the requested data to RacePulse
+- A person or entity exits from RacePulse GUI
+
+Machine controlled shared phenomena:
+- A person or entity gets from the RacePulse GUI the data he requested
+- A person or entity gets from the RacePulse API the data he requested
+- A person or entity gets his account downgraded from paid to free
+- RacePulse requests data from OpenF1
+
+Terminology:
+F1 = Formula 1
+GUI = Graphical User Interface
+API = Application Programming Interface
+OpenF1 = External Formula 1 data provider
