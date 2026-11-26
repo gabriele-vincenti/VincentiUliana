@@ -26,7 +26,7 @@ World phenomena:
 - A person or entity retrieves the weather conditions at a particular point in a race
 - A person or entity analyzes telemetry produced during selected laps
 - A person or entity uses in some other way the data he gathered about one, or some F1 races
-- Given a F1 race, OpenF1, the external data provider, gathers the data that originates from cars, sensors installed around the circuit, weather stations, timing systems and race-control systems (for example car telemetry such as speed, throttle, braking, gear and RPM; approximate car positions on the circuit; lap and sector times; driver positions and intervals; pit-stop information; weather conditions; and race-control events such as flags and safety-car interventions)
+- Given a F1 race, OpenF1 (the external data provider) gathers the data that originates from cars, sensors installed around the circuit, weather stations, timing systems and race-control systems (for example car telemetry such as speed, throttle, braking, gear and RPM; approximate car positions on the circuit; lap and sector times; driver positions and intervals; pit-stop information; weather conditions; and race-control events such as flags and safety-car interventions)
 
 World controlled shared phenomena:
 - A person or entity connects to RacePulse
@@ -41,7 +41,7 @@ World controlled shared phenomena:
 Machine controlled shared phenomena:
 - RacePulse retrieves some data from its database
 - RacePulse sends a request to OpenF1 indicating which information
-(among the options the options provided by OpenF1) he is interested in receiving
+(among the options provided by OpenF1) he is interested in receiving
 - RacePulse transmits data to a logged in person or entity
 
 Terminology:
