@@ -1,6 +1,6 @@
 Goal: 
 People and entities can access the data they need about whatever F1 race, live or historical,
-they are interested in
+they are interested in (among the ones covered by the external data provider OpenF1)
 
 World phenomena:
 - A F1 meeting starts
@@ -26,6 +26,8 @@ World phenomena:
 - A person or entity retrieves the weather conditions at a particular point in a race
 - A person or entity analyzes telemetry produced during selected laps
 - A person or entity uses in some other way the data he gathered about one, or some F1 races
+- Given a F1 race, OpenF1 (the external data provider) gathers the data that originates from cars, sensors installed around the circuit, weather stations, timing systems and race-control systems (for example car telemetry such as speed, throttle, braking, gear and RPM; approximate car positions on the circuit; lap and sector times; driver positions and intervals; pit-stop information; weather conditions; and race-control events such as flags and safety-car interventions)
+
 
 World controlled shared phenomena:
 - A person or entity connects to the RacePulse's GUI homepage
