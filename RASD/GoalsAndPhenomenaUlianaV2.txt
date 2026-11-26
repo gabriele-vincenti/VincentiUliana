@@ -1,0 +1,50 @@
+//Only what was required explicitly by the stakeholders is mentioned
+
+Goal: 
+People and entities can access the data they need about whatever F1 race, live or historical,
+they are interested in (among the ones covered by the external data provider OpenF1)
+
+World phenomena:
+- A F1 meeting starts
+- A F1 race starts
+- A F1 car accelerates
+- A F1 car change gears
+- A F1 car overtakes another F1 car
+- A F1 car brakes
+- A F1 car terminates a sector
+- A F1 car terminates a lap
+- A F1 car goes through the pit lane
+- Weather conditions change
+- A race control authority issues a flag (yellow, red, or checkered)
+- A safety car gets deployed
+- A F1 race ends
+- A F1 meeting ends
+- A person or entity replays a race using the data he gathered
+- A person or entity consumes detailed telemetry concerning selected cars
+- A person or entity inspects the evolution of a driver's position during multiple races
+- A person or entity compares lap times
+- A person or entity retrieves the weather conditions at a particular point in a race
+- A person or entity analyzes telemetry produced during selected laps
+- A person or entity uses in some other way the data he gathered about one, or some F1 races
+- Given a F1 race, OpenF1, the external data provider, gathers the data that originates from cars, sensors installed around the circuit, weather stations, timing systems and race-control systems (for example car telemetry such as speed, throttle, braking, gear and RPM; approximate car positions on the circuit; lap and sector times; driver positions and intervals; pit-stop information; weather conditions; and race-control events such as flags and safety-car interventions)
+
+World controlled shared phenomena:
+- A person or entity connects to RacePulse
+- A person or entity disconnects from RacePulse
+- A person or entity creates a RacePulse account
+- A logged in person or entity sends a request to RacePulse via GUI indicating which information
+(among the options provided by the RacePulse GUI which are a subset of the options provided by OpenF1) he is interested in receiving
+- A logged in person or entity sends a request to RacePulse via API indicating which information
+(among the options provided by the RacePulse API which are a subset of the options provided by OpenF1) he is interested in receiving
+- OpenF1, the external data provider, transmits to RacePulse the data it requested
+
+Machine controlled shared phenomena:
+- After receiving a request for data from a logged in person or entity, RacePulse retrieves from
+his database the data it already has, and sends a request to OpenF1 for the data it doesn't have
+- RacePulse transmits to the logged in person or entity the data he requested
+
+Terminology:
+F1 = Formula 1
+GUI = Graphical User Interface
+API = Application Programming Interface
+OpenF1 = External Formula 1 data provider
