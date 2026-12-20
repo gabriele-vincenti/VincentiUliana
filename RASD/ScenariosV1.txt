@@ -1,0 +1,105 @@
+Scenario 1 - Enthusiast Registers a Free Account, Runs a Historical Query, and Exports Data (GUI)
+
+--------------------------------------------------------------------------------
+
+Marco, a Formula 1 enthusiast who does not yet have a RacePulse account, connects to the RacePulse GUI and lands on the login screen.
+From there, he opens the registration form, selects the Free tier, and submits his personal details 
+(name, surname, email address, username, and password). RacePulse validates the registration, creates his Free account, generates
+his unique API credentials, and automatically logs him in, taking him to the homepage.
+
+The homepage features a top navigation bar with two tabs: Data Request (open by default) and Account. Inside Data Request, the interface
+initially shows only two buttons to choose the request mode: a historical query on a completed session or a live data stream. Because Marco
+has a Free account, the live data stream button is disabled, preventing him from submitting live requests from the GUI. He selects the
+historical query mode, which opens a graphical filter menu listing only completed sessions while hiding ongoing and upcoming ones. Marco
+chooses last season's Italian Grand Prix race and selects car positions, lap and sector times, driver intervals, and race-control events,
+then submits the query. While RacePulse processes the request, the filter menu is temporarily locked to prevent duplicate submissions.
+Because that race is not yet stored in RacePulse, the platform retrieves the missing data from OpenF1 and stores them persistently.
+
+Within 3 seconds, RacePulse unlocks the filter menu - keeping Marco's selected filters intact - and displays the results directly below it
+using views suited to each data type: a sortable table for lap times, intervals, and race-control events alongside an interactive 2D circuit
+map to replay car positions. Marco narrows his filters to the final ten laps, exports the resulting dataset directly from the GUI as a CSV or
+JSON file for offline analysis, opens the Account tab to review his profile details and API credentials, and logs out.
+
+Scenario 2 - Free Enthusiast Subscribes to Live (Paid) and Follows an Ongoing Race (GUI)
+
+--------------------------------------------------------------------------------
+
+The following Sunday, while the Monaco Grand Prix is live, Marco opens the RacePulse GUI and logs in with his username and password, landing
+on the default Data Request tab. To unlock live streaming, he switches to the Account tab, enters his payment details, and subscribes to the
+monthly Paid plan. RacePulse forwards the payment request to the external Payment System; once the payment is approved, RacePulse upgrades his
+account to the Paid tier, enables automatic monthly renewal, sets the subscription expiration date to one month ahead, and confirms activation.
+
+Marco returns to the Data Request tab, where the live data stream button is now enabled. He selects it, opening the graphical filter menu that
+lists only currently live sessions while hiding completed and upcoming ones. He picks the ongoing Monaco Grand Prix, selects car positions,
+driver intervals, pit stops, and race-control events, and starts the stream. Once transmission begins, the full query menu collapses to maximize
+screen space and is replaced at the top by a compact bar with a "Stop transmission" button and a "Filters" toggle. Underneath, the interface
+displays live views suited to the selected data: a continuously updated timing table per car for intervals and pit stops, a scrolling feed for
+race-control alerts, and a live 2D circuit map for car positions.
+
+RacePulse ingests the live feed from OpenF1, stores all acquired data persistently, and delivers updates to Marco within 2 seconds (and within 1
+second for critical race-control events such as a safety car or red flag), refreshing the live views upon every reception. Mid-race, as clouds
+gather over the circuit, Marco clicks "Filters" to expand the collapsible filter panel while the live views continue updating in the background.
+Inside the panel - where the active session remains locked while data types and cars can be modified - he adds weather conditions and clicks
+"Apply filters". RacePulse updates his active stream with weather data without interrupting the transmission; the panel collapses and a live 
+weather view appears alongside the existing ones. When he finishes watching, Marco clicks "Stop transmission": RacePulse ends his live stream and
+restores the full query menu.
+
+Scenario 3 - Third-Party Telemetry Application Registers Directly as Paid and Opens a Live Stream (API)
+
+--------------------------------------------------------------------------------
+
+Elena is the lead developer of ApexMetrics, a third-party telemetry analysis platform that consumes continuous real-time car telemetry
+(at approximately 3.7 samples per second per car) for selected drivers during active sessions. From the RacePulse GUI login screen,
+she navigates to registration and creates a Paid account directly by providing her personal details, login credentials, and payment details.
+RacePulse submits the payment request to the Payment System; once approved, RacePulse activates her Paid account with automatic monthly renewal
+and a one-month billing cycle, automatically logging her into the GUI. Elena opens the Account tab to copy her API credentials and logs out.
+
+During a live qualifying session, ApexMetrics programmatically opens a continuous live API stream authenticated directly with Elena's API
+credentials (without requiring a GUI login session), requesting only car telemetry for two selected cars in the active session. RacePulse
+verifies that the account is on the Paid tier and that the target session is live, ingests the live feed from OpenF1, stores all acquired
+data persistently, and continuously delivers only the requested telemetry subset to ApexMetrics within 2 seconds of reception until the
+application closes the stream or the session ends.
+
+Scenario 4 - Third-Party Analytics System Queries Historical Data and Attempts Unauthorized Live Access (API)
+
+--------------------------------------------------------------------------------
+
+Luca maintains an open-source Formula 1 statistics application operating under a Free RacePulse account. His software sends a one-time API
+query carrying his API credentials to retrieve lap and sector times and weather conditions for a specific driver across completed race sessions
+from the past four seasons. Because those sessions are already stored in RacePulse's five-year archive, RacePulse answers the query directly
+without contacting OpenF1, returning the initial results within 3 seconds.
+
+Later, a misconfigured job in Luca's application sends a live API request targeting an ongoing practice session. Unlike the GUI - which prevents
+Free users from submitting live requests by disabling the live option - the API receives the request, detects that the account is on the Free tier,
+and denies live data access without affecting any other connected consumer.
+
+Scenario 5 - Account Management: Credential Rotation, Payment Method Update, and Automatic Renewal
+
+--------------------------------------------------------------------------------
+
+A few weeks later, Elena logs into the RacePulse GUI and opens the Account tab for routine maintenance. Within the tab, she updates her login
+password and regenerates her API credentials, revoking the previous key as part of her security rotation. Next, before her current card expires,
+she selects the option to update her payment method and submits the new billing details. Because RacePulse delegates payment credential storage
+to the external Payment System, RacePulse immediately contacts the Payment System to validate and replace Elena's saved recurring payment method
+without charging her account and without storing sensitive card data locally. Once the Payment System confirms that the new method has been
+validated and saved, RacePulse updates the non-sensitive billing summary displayed in the Account tab while keeping Elena logged in and her Paid
+subscription active.
+
+At the end of her one-month billing cycle, while Elena is logged out of the GUI, the scheduled expiration check triggers automatically.
+Because automatic renewal is enabled, RacePulse autonomously requests the monthly charge from the Payment System, which processes it using
+Elena's updated payment method. Once the payment is approved, RacePulse records the transaction, extends her subscription by one month, keeps
+her Paid access to GUI and API live streams active without interruption, and sends her a renewal confirmation notification.
+
+Scenario 6 - Scheduled Downgrade to Free (Canceling Auto-Renewal) and End-of-Cycle Transition
+
+--------------------------------------------------------------------------------
+
+Before the end of his first billing month, Marco logs into the RacePulse GUI, opens the Account tab, and selects the option to downgrade his
+subscription to Free. Rather than cutting off live access immediately, RacePulse disables automatic renewal while keeping his account on the Paid
+tier until the end of the already paid month, displaying the scheduled downgrade date in the Account tab.
+
+When the billing period ends, the scheduled expiration check triggers automatically. Seeing that automatic renewal is disabled, RacePulse does not
+request a charge from the Payment System, transitions Marco's account from Paid to Free, terminates any active live stream, and disables the live
+data stream button in his GUI. RacePulse notifies Marco of the downgrade via email and displays a confirmation alert upon his next GUI login.
+
+
