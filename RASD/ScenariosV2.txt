@@ -1,7 +1,7 @@
 Scenario 1 - Free Registration, Historical Analysis & Export (GUI)
 ------------------------------------------------------------------
 Marco registers a free account on the RacePulse GUI login screen, receives his API credentials, and lands on the Data Request tab,
-where live streaming is disabled. Selecting a completed race from the historical menu - which hides upcoming scheduled sessions - 
+where live streaming is disabled. Selecting a completed race from the historical menu, which hides upcoming scheduled sessions, 
 he submits a query for car telemetry and lap timings. RacePulse locks the menu while fetching the missing dataset from OpenF1, displays
 the results, and unlocks the menu; Marco exports the dataset as a CSV file, disconnects, and exits the GUI.
 
@@ -15,7 +15,7 @@ collapsible filter panel without interrupting the stream, and clicks "Stop trans
 Scenario 3 - Programmatic API Access, Tier Enforcement & Credential Management
 ------------------------------------------------------------------------------
 Luca runs an external script authenticated directly with his API credentials to retrieve historical pit stop data and subscribe to a live race 
-stream until he explicitly closes it. Meanwhile, Sara - a free consumer - attempts to open a live API stream and query an upcoming scheduled 
+stream until he explicitly closes it. Meanwhile, Sara, a free consumer, attempts to open a live API stream and query an upcoming scheduled 
 session; RacePulse rejects both requests without affecting Luca's stream. Suspecting that his key was exposed, Luca later logs into the GUI 
 Account tab, updates his login password, and regenerates his API credentials, immediately revoking the old key.
 
