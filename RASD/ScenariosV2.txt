@@ -1,30 +1,48 @@
-RACEPULSE - SCENARIOS
-=====================
-
 Scenario 1 - Free Registration, Historical Analysis & Export (GUI)
 ------------------------------------------------------------------
-Marco registers a free account on the RacePulse GUI login screen, receives his API credentials, and lands on the Data Request tab, where live streaming is disabled. Selecting a completed race from the historical menu - which hides upcoming scheduled sessions - he submits a query for car telemetry and lap timings. RacePulse locks the menu while fetching the missing dataset from OpenF1, displays the results, and unlocks the menu; Marco exports the dataset as a CSV file, disconnects, and exits the GUI.
+Marco registers a free account on the RacePulse GUI login screen, receives his API credentials, and lands on the Data Request tab,
+where live streaming is disabled. Selecting a completed race from the historical menu - which hides upcoming scheduled sessions - 
+he submits a query for car telemetry and lap timings. RacePulse locks the menu while fetching the missing dataset from OpenF1, displays
+the results, and unlocks the menu; Marco exports the dataset as a CSV file, disconnects, and exits the GUI.
 
 Scenario 2 - Paid Registration, Live Streaming & Dynamic Filtering (GUI)
 ------------------------------------------------------------------------
-Elena registers a paid account for live race coverage, but her first card is declined by the Payment System, so no account is created. Retrying with a valid corporate card succeeds, storing her recurring payment method and activating her paid subscription. Once qualifying goes live, she starts streaming car positions and race control updates from the live menu, adds weather updates midway through the collapsible filter panel without interrupting the stream, and clicks "Stop transmission" when done to close the stream and restore the full menu.
+Elena registers a paid account for live race coverage, but her first card is declined by the Payment System, so no account is created. 
+Retrying with a valid corporate card succeeds, storing her recurring payment method and activating her paid subscription. Once qualifying 
+goes live, she starts streaming car positions and race control updates from the live menu, adds weather updates midway through the 
+collapsible filter panel without interrupting the stream, and clicks "Stop transmission" when done to close the stream and restore the full menu.
 
 Scenario 3 - Programmatic API Access, Tier Enforcement & Credential Management
 ------------------------------------------------------------------------------
-Luca runs an external script authenticated directly with his API credentials to retrieve historical pit stop data and subscribe to a live race stream until he explicitly closes it. Meanwhile, Sara - a free consumer - attempts to open a live API stream and query an upcoming scheduled session; RacePulse rejects both requests without affecting Luca's stream. Suspecting that his key was exposed, Luca later logs into the GUI Account tab, updates his login password, and regenerates his API credentials, immediately revoking the old key.
+Luca runs an external script authenticated directly with his API credentials to retrieve historical pit stop data and subscribe to a live race 
+stream until he explicitly closes it. Meanwhile, Sara - a free consumer - attempts to open a live API stream and query an upcoming scheduled 
+session; RacePulse rejects both requests without affecting Luca's stream. Suspecting that his key was exposed, Luca later logs into the GUI 
+Account tab, updates his login password, and regenerates his API credentials, immediately revoking the old key.
 
 Scenario 4 - Payment Method Management & Upgrade with Stored Method
 -------------------------------------------------------------------
-Ahead of a race weekend, Marco opens the Account tab on his free account to save a payment method in advance. His first submission is an expired card, which the Payment System rejects without altering his billing summary; submitting a valid card succeeds while his account remains free. On race morning, he returns to the Account tab and upgrades to the paid tier by reusing his stored card, unlocking live session data across GUI and API.
+Ahead of a race weekend, Marco opens the Account tab on his free account to save a payment method in advance. His first submission is an 
+expired card, which the Payment System rejects without altering his billing summary; submitting a valid card succeeds while his account 
+remains free. On race morning, he returns to the Account tab and upgrades to the paid tier by reusing his stored card, unlocking live 
+session data across GUI and API.
 
 Scenario 5 - Automatic Monthly Subscription Renewal
 ---------------------------------------------------
-When Luca's paid subscription reaches its monthly expiration date with auto-renewal enabled, RacePulse automatically requests the recurring monthly charge from the Payment System. The charge succeeds, extending Luca's paid access by one month without interrupting active services, and RacePulse notifies him of the renewal via email and in the GUI.
+When Luca's paid subscription reaches its monthly expiration date with auto-renewal enabled, RacePulse automatically requests the recurring
+monthly charge from the Payment System. The charge succeeds, extending Luca's paid access by one month without interrupting active services,
+and RacePulse notifies him of the renewal via email and in the GUI.
 
 Scenario 6 - Auto-Renewal Cancellation, Scheduled Downgrade & Re-Upgrade
 ------------------------------------------------------------------------
-At the end of the season, Elena opens the GUI Account tab and cancels her subscription auto-renewal, keeping paid privileges until her current billing period ends. At expiration, RacePulse downgrades her account to the free tier without charging her, keeps her stored payment method on file, and notifies her via email and upon her next login. When the new season starts, Elena logs in as a free consumer and upgrades back to paid using her retained card.
+At the end of the season, Elena opens the GUI Account tab and cancels her subscription auto-renewal, keeping paid privileges until her current
+billing period ends. At expiration, RacePulse downgrades her account to the free tier without charging her, keeps her stored payment method on
+file, and notifies her via email and upon her next login. When the new season starts, Elena logs in as a free consumer and upgrades back to 
+paid using her retained card.
 
 Scenario 7 - Payment Method Removal & Mid-Stream Downgrade on Renewal Failure
 -----------------------------------------------------------------------------
-While switching banks, Matteo removes his stored payment method from the Account tab of his paid account; RacePulse deletes it from the Payment System while keeping his paid tier and auto-renewal setting unchanged until expiration. He forgets to add a replacement card before his billing period ends. While he is watching a live practice stream on the GUI, expiration triggers a renewal attempt that fails for lack of a stored method; RacePulse immediately downgrades him to the free tier, terminates his live stream, and notifies him both in the active GUI session and by email.
+While switching banks, Matteo removes his stored payment method from the Account tab of his paid account; RacePulse deletes it from the Payment
+System while keeping his paid tier and auto-renewal setting unchanged until expiration. He forgets to add a replacement card before his billing
+period ends. While he is watching a live practice stream on the GUI, expiration triggers a renewal attempt that fails for lack of a stored method;
+RacePulse immediately downgrades him to the free tier, terminates his live stream, and notifies him both in the active GUI session and by email.
+
