@@ -1,0 +1,268 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1E3A5F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.2}
+
+\newlist{ucenum}{enumerate}{1}
+\setlist[ucenum]{label=\arabic*., leftmargin=*, nosep, topsep=0pt, partopsep=0pt}
+\newlist{ucitem}{itemize}{1}
+\setlist[ucitem]{label=\textbullet, leftmargin=*, nosep, topsep=0pt, partopsep=0pt}
+
+\title{\textbf{\textcolor{primary}{RacePulse --- Use Case Specifications}}}
+\author{Software Requirements Analysis and Specification Document (RASD)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\subsection*{UC1 --- Register Account}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Unregistered Consumer; Payment System (if paid tier is selected). \\
+\midrule
+Entry Conditions & The consumer is on the RacePulse GUI login screen. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item The consumer enters personal details (name, surname, email), login credentials (username, password), and selects either the free or paid tier.
+  \item If the paid tier is selected, the consumer provides payment details and RacePulse executes UC3 to charge the first month and store the recurring payment method.
+  \item RacePulse creates the account, issues unique API credentials, activates the chosen tier (with monthly auto-renewal enabled for paid accounts), and starts a logged-in GUI session.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The new account is active, API credentials are issued, and the consumer is logged in. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Duplicate email or username: registration is rejected.
+  \item Payment failure (paid tier): the failure is notified and no account is created.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC2 --- Upgrade Account to Paid Tier}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Free Consumer; Payment System. \\
+\midrule
+Entry Conditions & The consumer is logged into the GUI with a free account. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item From the Account tab, the consumer requests an upgrade to the paid tier by reusing a stored payment method or submitting new payment details.
+  \item RacePulse executes UC3 to process the first monthly charge (and store the payment method if new).
+  \item RacePulse upgrades the account to the paid tier for one month with auto-renewal enabled and confirms the upgrade.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The account is upgraded to the paid tier with live data access enabled. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Payment failure or missing payment details: the failure is notified and the account remains free.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC3 --- Process Subscription Payment}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Payment System (invoked by UC1, UC2, or UC6). \\
+\midrule
+Entry Conditions & A paid registration, upgrade, or automatic renewal requires a monthly charge. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item RacePulse submits the monthly charge request to the Payment System using either new payment details (also stored for recurring billing) or the existing stored payment method.
+  \item The Payment System processes the transaction and returns the outcome to RacePulse.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The payment outcome is returned to the invoking use case. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Declined charge, no stored payment method, or unavailable Payment System: treated as a failed payment without granting or extending paid access.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC4 --- Request Historical Session Data}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Consumer; OpenF1. \\
+\midrule
+Entry Conditions & The consumer is authenticated via GUI or API credentials and targets one or more completed sessions. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item The consumer submits a historical query via GUI (where only completed sessions are selectable and the menu locks during processing) or as a one-time API request.
+  \item If the requested data are not yet available in RacePulse, RacePulse retrieves them from OpenF1.
+  \item RacePulse delivers the requested dataset (and unlocks the GUI menu).
+  \item Optionally, GUI users export the results as CSV or JSON.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The requested historical data are delivered to the consumer. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Invalid API credentials or non-historical target session via API: request rejected.
+  \item OpenF1 unreachable for unstored data: error notified and GUI menu unlocked.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC5 --- Request Live Session Data}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Paid Consumer; OpenF1. \\
+\midrule
+Entry Conditions & The consumer holds a paid account, is authenticated via GUI or API credentials, and targets an ongoing session. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item The consumer starts a live request via GUI (where only ongoing sessions are selectable) or via a persistent API subscription.
+  \item RacePulse ingests live data from OpenF1 and continuously streams filtered updates while the session remains live and the account stays paid.
+  \item Optionally, GUI users adjust filters through the collapsible panel without interrupting the stream.
+  \item When the consumer stops the stream, the session ends, or the account is downgraded, RacePulse closes the stream (and restores the full GUI menu).
+\end{ucenum} \\
+\midrule
+Exit Conditions & Live updates have been streamed for the subscription duration and the stream is cleanly closed. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Free account attempting live API access: access denied without affecting other consumers.
+  \item Invalid API credentials or non-live target session via API: request rejected.
+  \item OpenF1 feed outage: temporary interruption notified.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC6 --- Process Subscription Expiration}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Time (primary); Paid Consumer (notified); Payment System (if auto-renewal is enabled). \\
+\midrule
+Entry Conditions & A paid subscription reaches its monthly expiration date. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item Time triggers expiration handling.
+  \item If auto-renewal is enabled, RacePulse executes UC3 to charge the monthly fee; on success, the paid subscription is extended by one month and the consumer is notified.
+  \item If auto-renewal is disabled or the renewal payment fails (including when no payment method is stored), RacePulse downgrades the account to the free tier, terminates active live streams, keeps any stored payment method on file, and notifies the consumer.
+  \item Notifications are sent via email and shown in the GUI immediately if logged in, or at the next login.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The subscription is either renewed for one month or downgraded to the free tier, and the consumer is notified. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Renewal payment failure or missing payment method: handled by downgrading the account to the free tier and notifying the consumer.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC7 --- Cancel Subscription Auto-Renewal}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Paid Consumer. \\
+\midrule
+Entry Conditions & The consumer holds a paid account with auto-renewal enabled and is in the GUI Account tab. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item The consumer requests to cancel auto-renewal.
+  \item RacePulse disables auto-renewal while keeping paid privileges active until the end of the current billing period, and confirms the scheduled downgrade date.
+\end{ucenum} \\
+\midrule
+Exit Conditions & Auto-renewal is disabled and paid access remains active until expiration. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Auto-renewal already disabled: option unavailable; the scheduled downgrade date is displayed.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC8 --- Manage Account Credentials}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Consumer. \\
+\midrule
+Entry Conditions & The consumer is logged into the GUI and has opened the Account tab. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item The consumer either changes the login password (providing current and new password) or requests new API credentials.
+  \item RacePulse saves the new password or revokes the previous API key and issues new unique API credentials, confirming the update.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The new login password or regenerated API credentials are active. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Incorrect current password or invalid new password: change rejected and previous password kept.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+\subsection*{UC9 --- Manage Payment Method}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Actors & Consumer; Payment System. \\
+\midrule
+Entry Conditions & The consumer holds a free or paid account and is in the GUI Account tab. \\
+\midrule
+Event Flow &
+\begin{ucenum}
+  \item To add or replace a payment method, the consumer submits payment details; RacePulse forwards them to the Payment System for validation and storage, then confirms the update and refreshes the non-sensitive billing summary.
+  \item To remove a stored payment method, the consumer requests deletion; RacePulse instructs the Payment System to delete it, confirms removal, and refreshes the billing summary without altering the current tier or auto-renewal setting.
+\end{ucenum} \\
+\midrule
+Exit Conditions & The payment method is stored, replaced, or deleted in the Payment System and reflected in the billing summary. \\
+\midrule
+Exceptions &
+\begin{ucitem}
+  \item Invalid payment details: rejected, previous billing state preserved.
+  \item No stored payment method: removal unavailable.
+  \item Payment System unavailable: error notified, previous state preserved.
+\end{ucitem} \\
+\bottomrule
+\end{tabularx}
+
+\end{document}
