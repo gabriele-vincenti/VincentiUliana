@@ -1,0 +1,11 @@
+1: Welcome Page
+2: Login Page
+3: Register Page
+4: Home Page: Account / DataRequest
+5: Account Page
+6: TypeOfData Page: Historical / Live (PAID)
+7: TypeOfData Page: Historical / Live (FREE)
+8: FiltersSelection Page (Historical)
+9: FiltersSelection Page (Live)
+10: DataDeliver Page (Historical)
+11: DataDeliver Page (Live)
