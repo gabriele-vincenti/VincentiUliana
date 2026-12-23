@@ -1,0 +1,1459 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[labelfont=bf, textfont=bf]{caption}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{PolimiBlue}{RGB}{84, 114, 134}
+\definecolor{PolimiRing}{RGB}{228, 232, 235}
+\definecolor{AlloyBlue}{RGB}{0, 0, 180}
+\definecolor{AlloyGreen}{RGB}{0, 128, 0}
+
+\lstdefinelanguage{alloy}{
+  morekeywords={
+    abstract, all, always, and, as, assert, after, before, but, check,
+    disj, else, enum, eventually, exactly, extends, fact, for, fun,
+    historically, iden, iff, implies, in, Int, let, lone, module, no,
+    none, not, once, one, open, or, pred, releases, run, set, seq, sig,
+    since, some, steps, sum, triggered, univ, until, var
+  },
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+\lstdefinestyle{alloyStyle}{
+  language=alloy,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{AlloyBlue}\bfseries,
+  commentstyle=\color{AlloyGreen}\itshape,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+  tabsize=4,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=none,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+% --- Section heading styling: "1 | Introduction" ---
+\titleformat{\section}
+  {\normalfont\bfseries\color{PolimiBlue}}
+  {{\fontsize{40}{40}\selectfont\thesection}\hspace{12pt}\rule[-8pt]{2pt}{46pt}\hspace{16pt}}
+  {0pt}
+  {\Huge\bfseries}
+\titlespacing*{\section}{0pt}{10pt}{20pt}
+
+% --- Trailing dot on subsection/subsubsection numbers: "1.1. Purpose" ---
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries}{\thesubsection.}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsection.}{0.6em}{}
+
+
+% --- Index (Table of Contents) styling ---
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries\color{PolimiBlue}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{10pt}
+\setlength{\cftbeforesubsecskip}{1.5pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% --- Page number in the top-right corner ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Decorative radial motif in top-right corner
+\begin{tikzpicture}[remember picture, overlay]
+    \begin{scope}[shift={(current page.north east)}, xshift=-2.3cm, yshift=-3.6cm]
+        \foreach \i in {0, 3, ..., 357} {
+            \draw[PolimiRing, line width=0.55pt] (\i:2.3cm) -- (\i:3.2cm);
+            \draw[PolimiRing, line width=0.55pt] (\i+1:3.35cm) -- (\i+1:4.25cm);
+            \draw[PolimiRing, line width=0.55pt] (\i+2:4.4cm) -- (\i+2:5.15cm);
+        }
+    \end{scope}
+\end{tikzpicture}
+
+\vspace*{1.6cm}
+
+% Institution header with PoliMi logo
+\begin{flushleft}
+    \includegraphics[width=8.2cm]{Images/PolimiLogo.png}\\[0.15cm]
+    \hspace*{2.70cm}{\sffamily\footnotesize\textcolor{PolimiBlue}{%
+        \begin{tabular}{@{}l@{}}
+            SCUOLA DI INGEGNERIA INDUSTRIALE\\
+            E DELL'INFORMAZIONE
+        \end{tabular}%
+    }}
+\end{flushleft}
+
+\vspace{2.4cm}
+
+
+% Course and track
+\begin{center}
+    {\large\scshape\textcolor{PolimiBlue}{Software Engineering II}}\\[0.15cm]
+    {\large\scshape\textcolor{PolimiBlue}{Computer Science and Engineering}}
+\end{center}
+
+\vspace{1.8cm}
+
+% Document title
+\begin{center}
+    {\Huge\bfseries Requirement Analysis and}\\[0.2cm]
+    {\Huge\bfseries Specification Document}\\[0.35cm]
+    {\Huge\bfseries\itshape RacePulse}
+\end{center}
+
+\vspace{2.6cm}
+
+% Authors
+\begin{flushleft}
+    {\large Authors:}\\[0.25cm]
+    \hspace*{0.8cm}\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+        Vincenti Gabriele & 314517 \\[0.1cm]
+        Uliana Alberto    & 000000
+    \end{tabular}
+\end{flushleft}
+
+\vfill
+
+% Academic Year
+\begin{flushleft}
+    {\large Academic Year:}\\[0.15cm]
+    {\large\textbf{2026/2027}}
+\end{flushleft}
+
+\vspace*{0.5cm}
+
+\end{titlepage}
+
+% -------------------- PAGE 2: DELIVERABLE INFO --------------------
+\newpage
+\thispagestyle{empty}
+\setcounter{page}{2}
+
+\vspace*{1.2cm}
+
+\noindent
+\textbf{Deliverable:} RASD\\
+\textbf{Title:} Requirement Analysis and Specification Document\\
+\textbf{Authors:}\\
+Vincenti Gabriele -- 314517\\
+Uliana Alberto -- 000000\\
+\textbf{Version:} 1.0\\
+\textbf{Date:} 13-December-2026\\
+\textbf{Download page:} \url{https://github.com/gabriele-vincenti/VincentiUliana}\\
+\textbf{Copyright:} Copyright \textcopyright\ 2026, Vincenti Gabriele, Uliana Alberto -- All rights reserved
+
+\clearpage
+
+% -------------------- PAGES iii–iv: TABLE OF CONTENTS --------------------
+\pagenumbering{roman}
+\setcounter{page}{3}
+
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
+\tableofcontents
+
+% -------------------- MAIN BODY (STARTS AT PAGE 1) --------------------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==================== 1. INTRODUCTION ====================
+\section{Introduction}
+
+\subsection{Purpose}
+Formula~1 (F1) generates a vast stream of live and historical data during every race weekend, covering car telemetry (such as speed, throttle, braking, gear, and RPM), approximate car positions on the circuit, lap and sector times, driver positions and intervals, pit-stop information, weather conditions, and race-control events such as flags and safety-car interventions. While this wealth of information enables race replays, telemetry analysis, lap-time comparisons, and cross-race performance studies, raw motorsport data sources are often inconvenient to query selectively, filter dynamically, or consume reliably across both interactive tools and automated scripts.
+
+\textbf{RacePulse} is a new platform designed to provide unified, structured access to both historical and live F1 race data sourced from the external data provider \textbf{OpenF1}. Users can interact with RacePulse through a Graphical User Interface (GUI), supporting interactive querying, dynamic filtering during live streams, and CSV/JSON export of historical datasets, or programmatically through an Application Programming Interface (API) authenticated via personal API credentials. This Requirement Analysis and Specification Document (RASD) defines the goals, domain boundaries, phenomena, requirements, and formal analysis of the system-to-be. The goals of the platform are the following:
+
+\subsubsection{Goals}
+\begin{enumerate}[label={[G\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, topsep=4pt]
+    \item People and entities can retrieve and reuse data about completed F1 sessions covered by OpenF1 (from 2023 onwards).
+    \item People and entities holding a paid subscription can follow ongoing F1 sessions covered by OpenF1 in near real time.
+    \item People and entities can obtain, keep, and end paid access to live data according to their needs.
+    \item People and entities can keep control over who accesses data through their account.
+\end{enumerate}
+
+\subsection{Scope}
+In this section, we identify the domain of the RacePulse platform by distinguishing between events occurring solely in the environment (\textit{World Phenomena}) and interactions crossing the boundary between the environment and the platform (\textit{Shared Phenomena}).
+
+The primary users interacting with RacePulse are people and entities seeking F1 race data, organized into two subscription tiers. \textbf{Free Consumers} can register an account at no cost and query historical data for completed sessions via either the GUI or the API. \textbf{Paid Consumers} hold an active monthly subscription (with auto-renewal enabled by default) granting access to both historical datasets and live session streams, with the ability to update filters dynamically without interrupting an active stream. Upcoming \textit{scheduled} sessions remain inaccessible until they go live or complete.
+
+On the external side, RacePulse relies on two actors: \textbf{OpenF1}, the external F1 data provider that gathers data originating from cars, trackside sensors, weather stations, timing systems, and race-control systems and transmits requested datasets to RacePulse (historical data, available from 2023 onwards, are free of charge, whereas real-time data require a paid OpenF1 subscription held by the RacePulse operator); and an external \textbf{Payment System}, which validates and stores recurring payment methods and processes monthly charges for paid registrations, upgrades, and subscription renewals. Through the GUI Account tab, users can update their login password, regenerate their API credentials (revoking the previous key), manage their stored payment method, upgrade from free to paid, or cancel auto-renewal. Whenever a paid subscription expires without auto-renewal or following a failed renewal charge, RacePulse automatically downgrades the account to the free tier, terminates any active live streams, and notifies the user both in the GUI and by email.
+
+\subsubsection{World Phenomena}
+\begin{enumerate}[label={[WP\arabic*]}, leftmargin=1.55cm, labelwidth=1.25cm, align=left, itemsep=1.5pt, parsep=0pt, topsep=4pt]
+    \item An F1 meeting starts.
+    \item A starting grid is defined for an F1 race.
+    \item An F1 race starts.
+    \item An F1 car accelerates.
+    \item An F1 car changes gears.
+    \item An F1 car overtakes another F1 car.
+    \item An F1 car brakes.
+    \item An F1 car terminates a sector.
+    \item An F1 car terminates a lap.
+    \item A radio exchange between an F1 driver and their team occurs.
+    \item An F1 car goes through the pit lane.
+    \item Weather conditions change.
+    \item A race control authority issues a flag (yellow, red, or checkered).
+    \item A safety car gets deployed.
+    \item An F1 race ends.
+    \item An F1 meeting ends.
+    \item A person or entity replays a race using the data they gathered.
+    \item A person or entity consumes detailed telemetry concerning selected cars.
+    \item A person or entity inspects the evolution of a driver's position during multiple races.
+    \item A person or entity compares lap times.
+    \item A person or entity retrieves the weather conditions at a particular point in a race.
+    \item A person or entity analyzes telemetry produced during selected laps.
+    \item A person or entity uses in some other way the data they gathered about one or more F1 races.
+    \item Given an F1 race, OpenF1 (the external data provider) gathers the data that originates from cars, sensors installed around the circuit, weather stations, timing systems, and race-control systems (for example, car telemetry such as speed, throttle, braking, gear, and RPM; approximate car positions on the circuit; lap and sector times; driver positions and intervals; pit-stop information; weather conditions; and race-control events such as flags and safety-car interventions).
+\end{enumerate}
+
+\clearpage
+\subsubsection{Shared Phenomena}
+
+\noindent\textbf{World controlled}
+\begin{enumerate}[label={[SP\arabic*]}, leftmargin=1.55cm, labelwidth=1.25cm, align=left, itemsep=1.5pt, parsep=0pt, topsep=4pt]
+    \item A person or entity connects to RacePulse's GUI homepage.
+    \item A person or entity creates a free account via GUI.
+    \item A person or entity creates a paid account through successful payment via GUI.
+    \item A person or entity accesses an account via GUI.
+    \item A person or entity with a free account, through successful payment, upgrades their account to a paid account via GUI.
+    \item A person or entity disconnects from their account via GUI.
+    \item A person or entity logged in with a paid account sends a request to RacePulse indicating which information (historical or live) they are interested in receiving via GUI.
+    \item A person or entity logged in with a free account sends a request to RacePulse indicating which information (only historical) they are interested in receiving via GUI.
+    \item A person or entity with a paid account sends a request to RacePulse indicating which information (historical or live) they are interested in receiving via API, including their account credentials in the request.
+    \item A person or entity with a free account sends a request to RacePulse indicating which information (only historical) they are interested in receiving via API, including their account credentials in the request.
+    \item OpenF1, the external data provider, transmits the requested data to RacePulse.
+    \item A person or entity exits from the RacePulse GUI.
+    \item A person or entity with a paid account updates the filters of an active live stream via GUI.
+    \item A person or entity with a paid account stops an active live stream via GUI or API.
+    \item A person or entity requests the export of a retrieved historical dataset as CSV or JSON via GUI.
+    \item A person or entity logged in via GUI updates their login password or regenerates their API credentials.
+    \item A person or entity logged in via GUI adds, replaces, or removes a stored recurring payment method.
+    \item A person or entity with a paid account cancels subscription auto-renewal via GUI.
+    \item The external Payment System processes payment or payment-method requests and returns transaction outcomes and non-sensitive billing summaries to RacePulse.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Machine controlled}
+\begin{enumerate}[label={[SP\arabic*]}, leftmargin=1.55cm, labelwidth=1.25cm, align=left, itemsep=1.5pt, parsep=0pt, topsep=4pt, resume]
+    \item A person or entity gets from the RacePulse GUI the data they requested.
+    \item A person or entity gets from the RacePulse API the data they requested.
+    \item A person or entity gets their account downgraded from paid to free.
+    \item RacePulse requests data from OpenF1.
+    \item RacePulse submits monthly charge and payment-method management requests to the external Payment System.
+    \item RacePulse notifies a person or entity via GUI and email about subscription renewals, renewal failures, and account downgrades.
+\end{enumerate}
+
+\clearpage
+\subsection{Definitions, Acronyms, Abbreviations}
+
+\subsubsection{Definitions}
+\begin{itemize}[itemsep=2pt, parsep=0pt, topsep=3pt]
+    \item \textbf{OpenF1}: External F1 data provider gathering raw data from cars, track sensors, weather stations, timing systems, and race-control systems, transmitting requested datasets to RacePulse.
+    \item \textbf{F1 Meeting}: A Formula~1 Grand Prix event at a given circuit and year, comprising multiple racing sessions (free practice, qualifications, and race).
+    \item \textbf{Racing Session}: An individual session in an F1 meeting progressing through three states: \textit{scheduled} (upcoming, inaccessible), \textit{live} (ongoing; paid only), and \textit{historical} (completed; free and paid).
+    \item \textbf{Session Data}: Structured OpenF1 data covering car telemetry (speed, throttle, braking, gear, RPM), approximate positions, lap/sector times, intervals, pit stops, weather, and race-control events.
+    \item \textbf{Ingestion Latency}: Elapsed time between when session data is recorded at the source (\textit{recordedAt}) and when RacePulse receives it (\textit{receivedByRacePulseAt}).
+    \item \textbf{Consumer}: Any person or entity accessing F1 session data via RacePulse, either as a \textit{Free Consumer} (historical only) or a \textit{Paid Consumer} (historical and live).
+    \item \textbf{API Credentials}: Unique key issued at registration (regenerable in the GUI Account tab, revoking the old key) to authenticate API requests without a GUI session.
+    \item \textbf{Live Data Stream}: Stateful stream of filtered real-time updates for a live session (paid only), via GUI (collapsible filter panel) or persistent API subscription, active until stopped, session end, or downgrade.
+    \item \textbf{Payment System}: External service validating, storing, and deleting recurring payment methods and processing monthly charges for paid registrations, upgrades, and renewals.
+    \item \textbf{Auto-Renewal}: Monthly billing setting enabled by default on paid accounts. If disabled or if renewal fails at expiration, RacePulse downgrades the account to free and closes active live streams.
+\end{itemize}
+
+\subsubsection{Acronyms}
+\begin{itemize}[nosep, topsep=3pt]
+    \item API: Application Programming Interface;
+    \item CSV: Comma-Separated Values;
+    \item F1: Formula~1;
+    \item GUI: Graphical User Interface;
+    \item JSON: JavaScript Object Notation;
+    \item RASD: Requirement Analysis and Specification Document;
+    \item RPM: Revolutions Per Minute;
+    \item SSD: System Sequence Diagram;
+    \item UI: User Interface;
+    \item UML: Unified Modeling Language.
+\end{itemize}
+
+\subsubsection{Abbreviations}
+\begin{itemize}[nosep, topsep=3pt]
+    \item G*: goal
+    \item WP*: world phenomenon
+    \item SP*: shared phenomenon
+    \item D*: domain assumption
+    \item R*: functional requirement
+    \item PR*: performance requirement
+    \item UC*: use case
+\end{itemize}
+
+\subsection{Revision history}
+\begin{itemize}[nosep, topsep=3pt]
+    \item Version 1.0 (13/12/2026)
+\end{itemize}
+
+\subsection{Reference Documents}
+The document is based on the following materials:
+\begin{itemize}[itemsep=2pt, topsep=4pt]
+    \item The specification of the RASD assignment of the Software Engineering II course a.a. 2026/2027
+    \item Slides of the course on WeBeep
+\end{itemize}
+
+\subsection{Document Structure}
+\begin{enumerate}[itemsep=3pt, topsep=4pt]
+    \item \textbf{Introduction:} It aims to give a brief description of the project. In particular, it is focused on the reasons and the goals that are going to be achieved with its development;
+    \item \textbf{Overall Description:} It is a high-level description of how the system works with a detailed explanation of the phenomena that involve the world, the machine, or both; there is also the domain description with its assumptions;
+    \item \textbf{Specific Requirements:} In this section there is a detailed analysis of the requirements needed to achieve the goals. Moreover, it contains more information useful for developers (i.e., constraints about HW and SW);
+    \item \textbf{Formal analysis:} It presents a formal model in Alloy~6 verifying the system's core access-control, subscription-lifecycle, credential-revocation, and session-lifecycle invariants;
+    \item \textbf{Effort spent:} It shows the time spent to realize this document organized by section;
+    \item \textbf{Bibliography:} It contains the references to any documents and software used to write this paper.
+\end{enumerate}
+
+% ==================== 2. OVERALL DESCRIPTION ====================
+\clearpage
+
+\section{Overall Description}
+
+\subsection{Product perspective}
+
+\subsubsection{Scenarios}
+
+\vspace{6pt}
+\noindent\textbf{Scenario 1 -- Free Registration, Historical Analysis \& Export (GUI)}\par\nopagebreak\vspace{3pt}
+Marco registers a free account on the RacePulse GUI login screen, receives his API credentials, and lands on the Data Request tab, where live streaming is disabled. Selecting a completed race from the historical menu, which hides upcoming scheduled sessions, he submits a query for car telemetry and lap timings. RacePulse locks the menu while fetching the missing dataset from OpenF1, displays the results, and unlocks the menu; Marco exports the dataset as a CSV file, disconnects, and exits the GUI.
+
+\vspace{12pt}
+\noindent\textbf{Scenario 2 -- Paid Registration, Live Streaming \& Dynamic Filtering (GUI)}\par\nopagebreak\vspace{3pt}
+Elena registers a paid account for live race coverage, but her first card is declined by the Payment System, so no account is created. Retrying with a valid corporate card succeeds, storing her recurring payment method and activating her paid subscription. Once qualifying goes live, she starts streaming car positions and race control updates from the live menu, adds weather updates midway through the collapsible filter panel without interrupting the stream, and clicks ``Stop transmission'' when done to close the stream and restore the full menu.
+
+\vspace{12pt}
+\noindent\textbf{Scenario 3 -- Programmatic API Access, Tier Enforcement \& Credential Management}\par\nopagebreak\vspace{3pt}
+Luca runs an external script authenticated directly with his API credentials to retrieve historical pit stop data and subscribe to a live race stream until he explicitly closes it. Meanwhile, Sara, a free consumer, attempts to open a live API stream and query an upcoming scheduled session; RacePulse rejects both requests without affecting Luca's stream. Suspecting that his key was exposed, Luca later logs into the GUI Account tab, updates his login password, and regenerates his API credentials, immediately revoking the old key.
+
+\vspace{12pt}
+\noindent\textbf{Scenario 4 -- Payment Method Management \& Upgrade with Stored Method}\par\nopagebreak\vspace{3pt}
+Ahead of a race weekend, Marco opens the Account tab on his free account to save a payment method in advance. His first submission is an expired card, which the Payment System rejects without altering his billing summary; submitting a valid card succeeds while his account remains free. On race morning, he returns to the Account tab and upgrades to the paid tier by reusing his stored card, unlocking live session data across GUI and API.
+
+\vspace{12pt}
+\noindent\textbf{Scenario 5 -- Automatic Monthly Subscription Renewal}\par\nopagebreak\vspace{3pt}
+When Luca's paid subscription reaches its monthly expiration date with auto-renewal enabled, RacePulse automatically requests the recurring monthly charge from the Payment System. The charge succeeds, extending Luca's paid access by one month without interrupting active services, and RacePulse notifies him of the renewal via email and in the GUI.
+
+\clearpage
+\noindent\textbf{Scenario 6 -- Auto-Renewal Cancellation, Scheduled Downgrade \& Re-Upgrade}\par\nopagebreak\vspace{3pt}
+At the end of the season, Elena opens the GUI Account tab and cancels her subscription auto-renewal, keeping paid privileges until her current billing period ends. At expiration, RacePulse downgrades her account to the free tier without charging her, keeps her stored payment method on file, and notifies her via email and upon her next login. When the new season starts, Elena logs in as a free consumer and upgrades back to paid using her retained card.
+
+\vspace{12pt}
+\noindent\textbf{Scenario 7 -- Payment Method Removal \& Mid-Stream Downgrade on Renewal Failure}\par\nopagebreak\vspace{3pt}
+While switching banks, Matteo removes his stored payment method from the Account tab of his paid account; RacePulse deletes it from the Payment System while keeping his paid tier and auto-renewal setting unchanged until expiration. He forgets to add a replacement card before his billing period ends. While he is watching a live practice stream on the GUI, expiration triggers a renewal attempt that fails for lack of a stored method; RacePulse immediately downgrades him to the free tier, terminates his live stream, and notifies him both in the active GUI session and by email.
+
+\subsubsection{Domain class diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/DomainClassDiagramV3.png}
+    \caption{Domain class diagram}
+    \label{fig:domain-class-diagram}
+\end{figure}
+
+In Figure~\ref{fig:domain-class-diagram}, we present the domain class diagram of RacePulse. The diagram also defines five enumerations that constrain key attribute values: \texttt{DeliveryChannel} (\texttt{GUI}, \texttt{API}), \texttt{AccountTier} (\texttt{PAID}, \texttt{FREE}), \texttt{SessionType} (\texttt{RACE}, \texttt{QUALIFICATIONS}, \texttt{FREE\_PRACTICE}), \texttt{SessionStatus} (\texttt{SCHEDULED}, \texttt{LIVE}, \texttt{HISTORICAL}), and \texttt{FlagType} (\texttt{NONE}, \texttt{GREEN}, \texttt{YELLOW}, \texttt{RED}, \texttt{CHECKERED}).
+
+Each \textit{Consumer} is identified by a unique \texttt{email} alongside personal details (\texttt{name}, \texttt{surname}) and owns exactly one \textit{Account}. The boolean attribute \texttt{isEntity} distinguishes organizations from individual users and is a world-only domain attribute that RacePulse neither acquires nor stores. Each \textit{Account} stores a unique \texttt{username}, a \texttt{password}, unique \texttt{apiCredentials} for programmatic access, and a subscription \texttt{tier}; the optional attributes \texttt{paidExpirationDate} and \texttt{autoRenew} apply only to paid accounts.
+
+An \textit{Account} may perform zero or more \textit{Payment} records (\texttt{paymentId}, \texttt{amount}, \texttt{timestamp}, \texttt{isSuccessful}). The multiplicity on the \textit{Account} side is \texttt{0..1} rather than \texttt{1} so that a failed payment attempted during initial paid registration---when no account is created---can still be represented. An \textit{Account} submits zero or more \textit{Data Request} entries specifying the delivery \texttt{channel}, request \texttt{timestamp}, whether it is a live subscription (\texttt{isLiveRequest}), and \texttt{queryParameters}. Each request targets one or more \textit{Racing Session} instances.
+
+An \textit{F1 Meeting} (\texttt{meetingId}, \texttt{grandPrixName}, \texttt{circuitName}, \texttt{country}, \texttt{year}) is composed of one or more \textit{Racing Session} instances (\texttt{sessionId}, \texttt{sessionType}, \texttt{startTime}, \texttt{endTime}, \texttt{status}), each of which involves zero or more \textit{Car} entities (\texttt{carNumber}, \texttt{driverName}, \texttt{teamName}). Sprint sessions are classified as \texttt{RACE} and sprint qualifying sessions as \texttt{QUALIFICATIONS}. Every \textit{Racing Session} generates zero or more instances of the abstract class \textit{Session Data}, which captures \texttt{recordedAt}, \texttt{receivedByRacePulseAt}, and the derived \texttt{/ingestionLatency}. \textit{Session Data} is specialized into seven concrete subclasses: five car-specific classes linked to a single \textit{Car}---\textit{Telemetry Sample} (\texttt{speed}, \texttt{throttle}, \texttt{brake}, \texttt{gear}, \texttt{rpm}), \textit{Car Position} (\texttt{x}, \texttt{y}, \texttt{z}), \textit{Lap Sector Timing} (\texttt{lapNumber}, \texttt{sector1Time}, \texttt{sector2Time}, \texttt{sector3Time}, \texttt{lapDuration}), \textit{Driver Interval} (\texttt{racePosition}, \texttt{gapToLeader}, \texttt{intervalToAhead}), and \textit{Pit Stop} (\texttt{lapNumber}, \texttt{pitDuration})---and two session-wide classes---\textit{Weather Condition} (\texttt{airTemperature}, \texttt{trackTemperature}, \texttt{humidity}, \texttt{rainfall}) and \textit{Race Control Event} (\texttt{eventCategory}, \texttt{flag}, \texttt{safetyCarDeployed}, \texttt{message}).
+
+Although the following integrity rules cannot be expressed directly in the UML class diagram, they hold across the domain:
+\begin{itemize}[itemsep=1.5pt, parsep=0pt, topsep=3pt]
+    \item \texttt{paidExpirationDate} and \texttt{autoRenew} are populated if and only if \texttt{tier == PAID}, and cleared whenever \texttt{tier == FREE}.
+    \item Accounts with \texttt{tier == FREE} may only submit data requests with \texttt{isLiveRequest == false}.
+    \item A historical request (\texttt{isLiveRequest == false}) targets only sessions with \texttt{status == HISTORICAL}, whereas a live request (\texttt{isLiveRequest == true}) targets a session with \texttt{status == LIVE}; \texttt{SCHEDULED} sessions cannot be targeted.
+    \item Any \textit{Car} linked to a \textit{Session Data} subclass instance must participate in the \textit{Racing Session} that generated that datum.
+    \item For every \textit{Session Data} instance, \texttt{receivedByRacePulseAt >= recordedAt}, with \texttt{/ingestionLatency} derived as the elapsed time between the two timestamps.
+\end{itemize}
+
+\clearpage
+\subsubsection{State diagrams}
+
+In this subsection, we present the state machine diagrams describing the two core lifecycle-driven entities in RacePulse: the account subscription and the racing session. Both diagrams clarify which transitions and operations are permitted in each state.
+
+\medskip
+\noindent\textbf{Account subscription lifecycle}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/AccountStateMachineDiagramV3.png}
+    \caption{Account subscription lifecycle state chart}
+    \label{fig:account-state-diagram}
+\end{figure}
+
+Figure~\ref{fig:account-state-diagram} models the lifecycle of an account's subscription tier. Upon registration, the account enters either the \textit{FREE} state (if created as \texttt{FREE}) or the composite \textit{PAID} state (if created as \texttt{PAID} after a successful initial payment). In the \textit{FREE} state, the entry action sets \texttt{tier = FREE}; from here, the consumer can move to \textit{PAID} only via an \texttt{upgrade} event guarded by a successful payment (\texttt{[payment.isSuccessful]}).
+
+Entering the composite \textit{PAID} state sets \texttt{tier = PAID} and initializes \texttt{paidExpirationDate = now + 1 month}, starting in the nested \textit{AutoRenewEnabled} substate (\texttt{autoRenew = true}). When the billing period ends (\texttt{when(now >= paidExpirationDate)}), two outcomes are possible from \textit{AutoRenewEnabled}: if renewal succeeds (\texttt{[payment.isSuccessful]}), a self-transition extends \texttt{paidExpirationDate} by one month without leaving the \textit{PAID} state---keeping any active live streams uninterrupted---whereas if renewal fails (\texttt{[NOT payment.isSuccessful]}, including when no payment method is stored), the account transitions back to \textit{FREE}. If the consumer chooses to \texttt{cancel auto-renewal}, the account moves to \textit{AutoRenewDisabled} (\texttt{autoRenew = false}), preserving paid privileges until \texttt{paidExpirationDate}, when it transitions automatically to \textit{FREE} without attempting a charge. Exiting \textit{PAID} clears both \texttt{paidExpirationDate} and \texttt{autoRenew} and terminates any active live streams.
+
+\clearpage
+\noindent\textbf{Racing session lifecycle}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Images/RacingSessionStateMachineDiagramV2.png}
+    \caption{Racing session lifecycle state chart}
+    \label{fig:session-state-diagram}
+\end{figure}
+
+Figure~\ref{fig:session-state-diagram} illustrates how each racing session progresses strictly forward through three states. When a session is registered in the schedule, it enters \textit{SCHEDULED} (\texttt{status = SCHEDULED}); during this state, neither historical nor live requests are allowed, so the session is hidden in GUI menus and rejected via API. Once the scheduled start time is reached (\texttt{when(now >= startTime)}), the session transitions to \textit{LIVE} (\texttt{status = LIVE}), allowing paid consumers to open live data streams while RacePulse ingests and persists live \textit{Session Data} from OpenF1. Finally, when the session ends (\texttt{when(now >= endTime)}), it transitions to \textit{HISTORICAL} (\texttt{status = HISTORICAL}) and terminates all active live streams; from that point onward, both free and paid consumers can submit historical queries served from persisted data or fetched from OpenF1 if not yet stored.
+
+\subsection{Product functions}
+
+\vspace{6pt}
+\noindent\textbf{Account registration and authentication}\par\nopagebreak\vspace{3pt}
+Registration is available to any unregistered consumer from the RacePulse GUI login screen. To create an account, the consumer provides personal details (name, surname, and a unique email), login credentials (a unique username and password), and selects either the \textit{free} or \textit{paid} tier. If the paid tier is selected, payment details are also submitted so the external Payment System can charge the first month and store the recurring payment method; if the payment fails, the consumer is notified and no account is created. Upon successful registration, RacePulse issues unique API credentials, activates the chosen tier (with monthly auto-renewal enabled by default for paid accounts), and starts a logged-in GUI session on the Data Request tab. Returning consumers authenticate on the GUI with their username and password (and may disconnect and exit at any time), whereas programmatic API clients authenticate directly with their API credentials without requiring a GUI session.
+
+\vspace{12pt}
+\noindent\textbf{Historical session data retrieval and export}\par\nopagebreak\vspace{3pt}
+Both free and paid consumers can query historical data for one or more completed (\textit{historical}) racing sessions, either interactively via the GUI or as a stateless one-time request via the API. Upcoming \textit{scheduled} sessions are hidden in GUI selection menus and rejected if targeted via the API. Whenever the requested data are not yet stored in RacePulse, the platform retrieves them from OpenF1 and stores them persistently before delivering them to the consumer. On the GUI, the query menu locks during processing and unlocks once results are displayed; consumers can then optionally export the retrieved dataset in CSV or JSON format. Invalid API credentials or non-historical target sessions are rejected, and OpenF1 outages for unstored data trigger an error notification (while unlocking the GUI menu).
+
+\vspace{12pt}
+\noindent\textbf{Live session data streaming and dynamic filtering}\par\nopagebreak\vspace{3pt}
+Paid consumers can access real-time updates for currently ongoing (\textit{live}) racing sessions via either the GUI (where only live sessions are selectable) or a stateful, persistent API subscription; for free accounts, the live stream option is disabled in the GUI and denied on the API without affecting other connected consumers. While a session remains live and the account stays paid, RacePulse ingests incoming session data from OpenF1, persists it, and continuously streams filtered updates to the consumer. On the GUI, consumers may adjust query filters midway through a collapsible filter panel without interrupting the active stream, and click ``Stop transmission'' to close the stream and restore the full menu. Streams also terminate cleanly when the consumer closes the API subscription, the session ends, or the account is downgraded; temporary OpenF1 feed outages trigger an interruption notification.
+
+\vspace{12pt}
+\noindent\textbf{Subscription upgrade and payment processing}\par\nopagebreak\vspace{3pt}
+A logged-in free consumer can upgrade to the paid tier from the GUI Account tab by reusing a stored payment method or submitting new payment details. RacePulse delegates monthly charge execution and recurring payment method storage to the external Payment System---the same payment-processing function invoked during paid registration and automatic renewals. On success, the account is upgraded to the paid tier for one month with auto-renewal enabled, unlocking live data access across both GUI and API. If payment fails, details are missing, or the Payment System is unavailable, the failure is notified and the account remains on the free tier.
+
+\clearpage
+\noindent\textbf{Subscription lifecycle, auto-renewal, and expiration handling}\par\nopagebreak\vspace{3pt}
+Paid consumers with auto-renewal enabled can cancel recurring billing from the GUI Account tab, retaining paid privileges until the end of the current billing period (if auto-renewal is already disabled, the cancellation option is unavailable and the scheduled downgrade date is shown). When a paid subscription reaches its expiration date, RacePulse automatically executes expiration handling: if auto-renewal is enabled, it requests a recurring monthly charge from the Payment System, extending access by one month without interrupting active services if successful, or downgrading the account to free if the charge is declined or no payment method is stored. If auto-renewal is disabled, the account is downgraded without attempting a charge. Every downgrade clears the expiration date and auto-renewal flag, terminates active live streams, retains any stored payment method on file in the Payment System, and notifies the consumer both via email and in the GUI (immediately if connected, or upon the next login).
+
+\vspace{12pt}
+\noindent\textbf{Account credentials and payment method management}\par\nopagebreak\vspace{3pt}
+From the GUI Account tab, both free and paid consumers can update their login password (by supplying the current password and a valid new one; invalid attempts are rejected while keeping the previous password) and regenerate their API credentials, which immediately revokes the previous key and issues a new unique key. Consumers can also manage their stored recurring payment method via the Payment System: adding or replacing a method validates and stores it while refreshing the non-sensitive billing summary (invalid details or outages preserve the previous state), whereas removing a stored method deletes it from the Payment System without changing the current tier or auto-renewal setting. If a paid consumer with auto-renewal enabled removes their stored method without adding a replacement before expiration, the subsequent renewal attempt will fail and downgrade the account to the free tier.
+
+\clearpage
+\subsection{User Characteristics}
+The primary users interacting with RacePulse are people and entities interested in accessing Formula~1 race data, organized into two registered subscription tiers: \textit{Free Consumer} and \textit{Paid Consumer} (unregistered visitors may also interact with the GUI login screen solely to create a new account). Both tiers share the same account-management capabilities through the GUI Account tab---changing the login password, regenerating API credentials (which immediately revokes the previous key), and adding, replacing, or removing a stored payment method---and may access session data either interactively via the GUI or programmatically via the API without requiring a GUI session.
+
+\subsubsection{Free Consumer}
+A Free Consumer holds a no-cost account and can query historical session data for completed (\textit{historical}) racing sessions through both the GUI (with optional CSV or JSON export) and stateless one-time API requests. Free Consumers cannot access live streams for ongoing sessions (the live option is disabled in the GUI and denied on the API without affecting other connected consumers) or upcoming \textit{scheduled} sessions. From the GUI Account tab, a Free Consumer can upgrade to the paid tier by reusing a stored payment method or providing new payment details.
+
+\subsubsection{Paid Consumer}
+A Paid Consumer holds an active monthly subscription (with auto-renewal enabled by default) that includes all Free Consumer capabilities---historical data queries, optional CSV/JSON export via GUI, and account management---plus access to live session data streams for ongoing (\textit{live}) racing sessions. Paid Consumers can follow real-time updates through the GUI (adjusting filters dynamically via the collapsible panel without interrupting the stream) or through stateful, persistent API subscriptions. From the GUI Account tab, a Paid Consumer may cancel auto-renewal while retaining paid privileges until the end of the current billing period; if auto-renewal is disabled or a renewal charge fails at expiration (including when no payment method is stored), the account is automatically downgraded to a Free Consumer account, active live streams are terminated, and the consumer is notified via email and in the GUI.
+
+\subsection{Assumptions, dependencies and constraints}
+
+\subsubsection{Regulatory policies}
+RacePulse collects consumer personal information (name, surname, and email address) together with authentication credentials (username, password, and API credentials) strictly for account management, authentication, tier enforcement, and subscription notifications. In accordance with data-minimization principles, world-only attributes such as \texttt{isEntity} are neither acquired nor stored. All personal data are processed in compliance with the General Data Protection Regulation (GDPR). Requests to erase an account and its personal data (GDPR, Article~17) are handled by the RacePulse operator through an off-platform procedure, which is outside the scope of this document. Sensitive payment details are not stored directly by RacePulse; they are forwarded to the external Payment System for validation, storage, and recurring billing in compliance with applicable payment-security standards (such as PCI~DSS), while RacePulse retains and displays only non-sensitive billing summaries and transaction outcomes. Finally, Formula~1 session data obtained from OpenF1 must be accessed and delivered in accordance with OpenF1's terms of use and applicable data-licensing policies.
+
+\subsubsection{Domain Assumptions}
+The following assumptions are made for the domain. They are properties or conditions of the environment that the system takes for granted and that must hold to ensure correct platform behavior:
+\begin{enumerate}[label={[D\arabic*]}, leftmargin=1.55cm, labelwidth=1.25cm, align=left, itemsep=2.5pt, parsep=0pt, topsep=4pt]
+    \item Consumers have a reliable internet connection and a compatible web browser (for GUI access) or HTTP client (for programmatic API access).
+    \item Consumers provide accurate, valid, and up-to-date personal details (name, surname, and email address) during registration and keep their registered email inbox reachable for subscription notifications.
+    \item Consumers keep their login credentials (username and password) and API credentials confidential, and regenerate their API credentials promptly if they suspect unauthorized exposure.
+    \item Payment methods submitted by consumers for paid registration, upgrades, or recurring billing are legitimately owned and authorized by the submitting consumer.
+    \item OpenF1 gathers accurate, complete, and properly timestamped session data from cars, circuit sensors, weather stations, timing systems, and race-control systems for the Formula~1 meetings and sessions it covers.
+    \item Under normal operating conditions, OpenF1 is reachable and transmits requested historical and live session data in a well-formed format compatible with RacePulse's expected schema; live data are available to RacePulse through an active paid OpenF1 subscription.
+    \item For each racing session, the start and end times available through OpenF1 are promptly updated when the session is delayed, suspended, or extended, so that \texttt{startTime} and \texttt{endTime} reflect when the session actually begins and ends.
+    \item The external Payment System operates reliably, validates submitted payment details accurately, securely stores and deletes recurring payment methods as instructed, executes monthly charges accurately, and returns truthful payment outcomes.
+    \item The external email infrastructure delivers RacePulse notifications (subscription renewals, renewal failures, and scheduled downgrades) reliably and without undue delay to the consumer's registered email address.
+    \item The real-time clock used as the reference for session lifecycle transitions (\texttt{startTime}, \texttt{endTime}), subscription expirations (\texttt{paidExpirationDate}), and data timestamps is accurate and synchronized.
+\end{enumerate}
+
+% ==================== 3. SPECIFIC REQUIREMENTS ====================
+\clearpage
+\section{Specific Requirements}
+
+\subsection{External Interface Requirements}
+
+\subsubsection{User Interfaces}
+This subsection presents the mockups of the RacePulse Graphical User Interface (GUI), covering authentication, account management, session filtering, and both historical and live data delivery. The interface adapts dynamically to the consumer's subscription tier (\texttt{FREE} or \texttt{PAID}) while keeping the same dark-themed layout, top status bar (showing OpenF1 connectivity and session controls), and bottom bar across all screens. To convey a realistic web-application experience, the visual mockups also display standard auxiliary controls (such as a guest catalog preview on the Welcome page, email-based login, \textit{Remember me}, and \textit{Forgot password?} on the Login page) that lie outside the core functional requirements formalized in Section~3.2.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/1.jpeg}
+    \caption{Welcome page}
+    \label{fig:ui-welcome}
+\end{figure}
+\noindent The \textbf{Welcome page} (Figure~\ref{fig:ui-welcome}) is the entry screen for unregistered visitors. It provides quick access to \textit{Register / Create Account}, \textit{Log In}, and a guest historical-catalog preview, alongside summary cards highlighting Live Telemetry, Historical Analysis, and API \& Exports.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/2.jpeg}
+    \caption{Login page}
+    \label{fig:ui-login}
+\end{figure}
+\noindent The \textbf{Login page} (Figure~\ref{fig:ui-login}) allows returning consumers to authenticate using their username or email and password (with a visibility toggle, \textit{Remember me} option, and \textit{Forgot password?} link), or navigate back to registration.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/3.jpeg}
+    \caption{Register page}
+    \label{fig:ui-register}
+\end{figure}
+\noindent The \textbf{Register page} (Figure~\ref{fig:ui-register}) collects personal details (first name, last name, unique email) and login credentials (unique username and password), lets the user choose between the \texttt{FREE} and \texttt{PAID} subscription tiers, and requires acceptance of the Terms of Service and Privacy Policy before creating the account.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/4.jpeg}
+    \caption{Home page (Account and Data Request hub)}
+    \label{fig:ui-home}
+\end{figure}
+\noindent The \textbf{Home page} (Figure~\ref{fig:ui-home}) is the main hub shown after login. It displays the user's name, active tier badge (with an \textit{+ Upgrade} shortcut for free consumers), session status, and a \textit{Disconnect} button, and routes the user to either the \textit{Data Request} tab or the \textit{Account} tab.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/5.jpeg}
+    \caption{Account page}
+    \label{fig:ui-account}
+\end{figure}
+\noindent The \textbf{Account page} (Figure~\ref{fig:ui-account}) lets both free and paid consumers inspect their account details (username, tier, and expiration date for paid accounts), copy or regenerate their unique API key (immediately revoking the previous key), and update their login password.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/6.jpeg}
+    \caption{Data Request mode selector (PAID tier)}
+    \label{fig:ui-type-paid}
+\end{figure}
+\noindent For \textbf{paid consumers} (Figure~\ref{fig:ui-type-paid}), the \textit{Data Request} screen enables both \textit{Live Data} streaming for ongoing sessions and \textit{Historical Data} querying for completed sessions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/7.jpeg}
+    \caption{Data Request mode selector (FREE tier)}
+    \label{fig:ui-type-free}
+\end{figure}
+\noindent For \textbf{free consumers} (Figure~\ref{fig:ui-type-free}), the \textit{Live Data} card is visibly locked (\textit{Paid Account Only}), while \textit{Historical Data} remains fully accessible.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/8.jpeg}
+    \caption{Filters selection page (Historical)}
+    \label{fig:ui-filters-historical}
+\end{figure}
+\noindent The \textbf{Historical Data Query} screen (Figure~\ref{fig:ui-filters-historical}) lets users select a completed F1 meeting (upcoming \textit{scheduled} sessions are hidden), session type, data types, car numbers/drivers, flags, and lap or time ranges. A live \textit{Query Preview} panel displays the generated \texttt{queryParameters} before submission.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/9.jpeg}
+    \caption{Filters selection page (Live)}
+    \label{fig:ui-filters-live}
+\end{figure}
+\noindent The \textbf{Live Data Query \& Filters} screen (Figure~\ref{fig:ui-filters-live}) restricts selection to currently ongoing (\textit{live}) sessions and allows paid consumers to configure data types, cars/drivers, and live event filters (flags, safety car, update rate) before launching the stream.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/10.jpeg}
+    \caption{Data delivery page (Historical)}
+    \label{fig:ui-deliver-historical}
+\end{figure}
+\noindent The \textbf{Historical Data Delivery} screen (Figure~\ref{fig:ui-deliver-historical}) displays the retrieved dataset with an interactive track map, paginated telemetry sample table, lap-and-sector timing table, and overlay traces for speed, throttle, and brake, along with \textit{Export CSV} and \textit{Export JSON} buttons.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Images/11.jpeg}
+    \caption{Data delivery page (Live)}
+    \label{fig:ui-deliver-live}
+\end{figure}
+\noindent The \textbf{Live Data Delivery} screen (Figure~\ref{fig:ui-deliver-live}) streams real-time updates for the selected session, featuring a live track map, auto-scrolling telemetry feed, live speed/throttle/brake traces, leaderboard with sector timings, and a \textit{Stop Transmission} button to close the stream and return to the query menu.
+
+\subsubsection{Hardware Interfaces}
+RacePulse is a software-only platform accessed through a web-based GUI or programmatic API; therefore, it does not require any dedicated or specialized hardware interface. Consumers need only a standard computer, tablet, or smartphone equipped with a modern web browser (for GUI access) or a device capable of executing HTTP/WebSocket clients (for API access), together with an active internet connection.
+
+\subsubsection{Software Interfaces}
+To operate correctly, RacePulse integrates with the following external software interfaces:
+\begin{itemize}[itemsep=2pt, topsep=4pt]
+    \item \textbf{OpenF1 API:} Used to fetch historical datasets for completed Formula~1 sessions and to ingest real-time telemetry, car positions, lap/sector timings, intervals, pit stops, weather conditions, and race-control events during ongoing live sessions.
+    \item \textbf{External Payment System API:} Used to validate, store, and delete recurring payment methods and to process monthly charges during paid registration, tier upgrades, and automatic subscription renewals, returning transaction outcomes and non-sensitive billing summaries.
+    \item \textbf{Email Notification Service:} Used to send automated email notifications to consumers upon successful subscription renewals, renewal failures, and scheduled account downgrades.
+\end{itemize}
+
+\subsubsection{Communication Interfaces}
+All client-to-server interactions between consumers (via GUI or API) and RacePulse, as well as outbound calls from RacePulse to OpenF1 and the external Payment System, occur over the internet using encrypted \textbf{HTTPS} (TLS) connections to ensure confidentiality and data integrity. Historical data requests and exports (CSV/JSON) are exchanged over stateless HTTPS request/response calls, while live telemetry streams use persistent encrypted connections (e.g., WebSocket Secure / WSS or Server-Sent Events over HTTPS) so updates are pushed continuously until stopped, session end, or account downgrade.
+
+\addtocontents{toc}{\protect\newpage}
+\subsection{Functional Requirements}
+
+\vspace{4pt}
+\noindent\textbf{Account registration and authentication}\par\nopagebreak\vspace{2pt}
+\begin{enumerate}[label={[R\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, parsep=0pt, topsep=2pt]
+    \item The system allows unregistered consumers to create a free account via the GUI by providing personal details (name, surname, unique email) and login credentials (unique username and password).
+    \item The system allows unregistered consumers to create a paid account via the GUI by providing personal details, login credentials, and payment details, completing account creation only after the external Payment System confirms the first monthly charge and stores the recurring payment method.
+    \item Upon successful registration, the system issues unique API credentials to the consumer, activates the selected tier (with monthly auto-renewal enabled by default for paid accounts), and starts a logged-in GUI session.
+    \item The system allows registered consumers to log in via the GUI using their username and password, disconnect from their session, and exit the GUI at any time.
+    \item The system authenticates programmatic API requests directly using the consumer's API credentials without requiring a GUI session, rejecting requests with missing, invalid, or revoked credentials.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\textbf{Historical session data retrieval and export}\par\nopagebreak\vspace{2pt}
+\begin{enumerate}[label={[R\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, parsep=0pt, topsep=2pt, resume]
+    \item The system allows both free and paid consumers to query historical data for one or more completed (\textit{historical}) racing sessions via the GUI or as a stateless one-time API request.
+    \item The system hides upcoming \textit{scheduled} sessions from GUI selection menus and rejects any API request targeting a scheduled session.
+    \item When requested historical data are not yet stored in RacePulse, the system fetches them from OpenF1 and persists them before delivering the results to the consumer.
+    \item On the GUI, the system locks the query menu while fetching historical data, displays the results, unlocks the menu once complete (including on error), and allows consumers to export the retrieved dataset in CSV or JSON format.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\textbf{Live session data streaming and dynamic filtering}\par\nopagebreak\vspace{2pt}
+\begin{enumerate}[label={[R\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, parsep=0pt, topsep=2pt, resume]
+    \item The system allows paid consumers to open live data streams for currently ongoing (\textit{live}) racing sessions via the GUI (displaying only live sessions) or via a stateful, persistent API subscription.
+    \item The system disables live streaming options in the GUI for free accounts and rejects live API requests from free accounts without affecting other active streams.
+    \item During an active GUI live stream, the system allows paid consumers to update query filters dynamically via a collapsible filter panel without interrupting the stream, and to stop transmission to close the stream and restore the full menu.
+    \item The system terminates an active live stream cleanly when the consumer stops it, closes the API subscription, the racing session transitions to \textit{historical}, or the account is downgraded to \textit{free}.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\textbf{Subscription upgrade, auto-renewal, and expiration handling}\par\nopagebreak\vspace{2pt}
+\begin{enumerate}[label={[R\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, parsep=0pt, topsep=2pt, resume]
+    \item The system allows free consumers to upgrade to the paid tier from the GUI Account tab by reusing a stored payment method or submitting new payment details, activating paid privileges for one month with auto-renewal enabled upon successful payment.
+    \item The system allows paid consumers with auto-renewal enabled to cancel recurring billing from the GUI Account tab while retaining paid privileges until the current expiration date; when already disabled, the cancellation option is unavailable and the scheduled downgrade date is displayed.
+    \item When a paid subscription reaches its expiration date with auto-renewal enabled, the system requests a recurring monthly charge from the Payment System, extending the expiration date by one month without interrupting active services if successful.
+    \item When a paid subscription expires with auto-renewal disabled, or when an automatic renewal charge fails (including when no payment method is stored), the system downgrades the account to the free tier, clears the expiration date and auto-renewal flag, retains any stored payment method, terminates active live streams, and notifies the consumer both via email and in the GUI.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\textbf{Account credentials and payment method management}\par\nopagebreak\vspace{2pt}
+\begin{enumerate}[label={[R\arabic*]}, leftmargin=1.4cm, labelwidth=1.0cm, align=left, itemsep=2pt, parsep=0pt, topsep=2pt, resume]
+    \item The system allows consumers to update their login password from the GUI Account tab after supplying their current password and a valid new password, rejecting invalid attempts without altering the existing password.
+    \item The system allows consumers to regenerate their API credentials from the GUI Account tab, immediately revoking the previous key and issuing a new unique key.
+    \item The system allows consumers to add, replace, or remove a stored recurring payment method from the GUI Account tab via the external Payment System, refreshing only non-sensitive billing summaries and preserving tier and auto-renewal settings upon removal.
+\end{enumerate}
+
+\clearpage
+\subsubsection{Use cases Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/UseCaseDiagramV3.png}
+    \caption{Use case diagram}
+    \label{fig:use-case-diagram}
+\end{figure}
+
+\subsubsection{Use cases}
+
+Authentication is not modelled as a separate use case, since it is a precondition of every use case performed by a registered consumer. GUI consumers log in with their username and password (R4) and can disconnect or exit at any time; API clients are authenticated on every request through their API credentials, and requests with missing, invalid, or revoked credentials are rejected (R5).
+
+% -------------------- UC1 --------------------
+\vspace{6pt}
+\noindent\textbf{[UC1] - Register Account}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Register Account \\ \hline
+Actors & Unregistered Consumer; Payment System (if paid tier is selected). \\ \hline
+Entry Conditions & The consumer is on the RacePulse GUI login screen. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item The consumer enters personal details (name, surname, email), login credentials (username, password), and selects either the free or paid tier.
+    \item If the paid tier is selected, the consumer provides payment details and RacePulse executes UC3 to charge the first month and store the recurring payment method.
+    \item RacePulse creates the account, issues unique API credentials, activates the chosen tier (with monthly auto-renewal enabled for paid accounts), and starts a logged-in GUI session.
+\end{enumerate} \\ \hline
+Exit Conditions & The new account is active, API credentials are issued, and the consumer is logged in. \\ \hline
+Exceptions &
+\begin{itemize}[nosep, leftmargin=1.2em, topsep=2pt, after=\vspace{2pt}]
+    \item Duplicate email or username: registration is rejected.
+    \item Payment failure (paid tier): the failure is notified and no account is created.
+\end{itemize} \\ \hline
+\end{tabular}
+\clearpage
+
+% -------------------- UC2 --------------------
+\vspace{12pt}
+\noindent\textbf{[UC2] - Upgrade Account to Paid Tier}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Upgrade Account to Paid Tier \\ \hline
+Actors & Free Consumer; Payment System. \\ \hline
+Entry Conditions & The consumer is logged into the GUI with a free account. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item From the Account tab, the consumer requests an upgrade to the paid tier by reusing a stored payment method or submitting new payment details.
+    \item RacePulse executes UC3 to process the first monthly charge (and store the payment method if new).
+    \item RacePulse upgrades the account to the paid tier for one month with auto-renewal enabled and confirms the upgrade.
+\end{enumerate} \\ \hline
+Exit Conditions & The account is upgraded to the paid tier with live data access enabled. \\ \hline
+Exceptions & Payment failure or missing payment details: the failure is notified and the account remains free. \\ \hline
+\end{tabular}
+
+% -------------------- UC3 --------------------
+\clearpage
+\noindent\textbf{[UC3] - Process Subscription Payment}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Process Subscription Payment \\ \hline
+Actors & Payment System (invoked by UC1, UC2, or UC6). \\ \hline
+Entry Conditions & A paid registration, upgrade, or automatic renewal requires a monthly charge. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item RacePulse submits the monthly charge request to the Payment System using either new payment details (also stored for recurring billing) or the existing stored payment method.
+    \item The Payment System processes the transaction and returns the outcome to RacePulse.
+\end{enumerate} \\ \hline
+Exit Conditions & The payment outcome is returned to the invoking use case. \\ \hline
+Exceptions & Declined charge, no stored payment method, or unavailable Payment System: treated as a failed payment without granting or extending paid access. \\ \hline
+\end{tabular}
+
+% -------------------- UC4 --------------------
+\vspace{12pt}
+\noindent\textbf{[UC4] - Request Historical Session Data}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Request Historical Session Data \\ \hline
+Actors & Consumer; OpenF1. \\ \hline
+Entry Conditions & The consumer is authenticated via GUI or API credentials and targets one or more completed sessions. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item The consumer submits a historical query via GUI (where only completed sessions are selectable and the menu locks during processing) or as a one-time API request.
+    \item If the requested data are not yet available in RacePulse, RacePulse retrieves them from OpenF1.
+    \item RacePulse delivers the requested dataset (and unlocks the GUI menu).
+    \item Optionally, GUI users export the results as CSV or JSON.
+\end{enumerate} \\ \hline
+Exit Conditions & The requested historical data are delivered to the consumer. \\ \hline
+Exceptions &
+\begin{itemize}[nosep, leftmargin=1.2em, topsep=2pt, after=\vspace{2pt}]
+    \item Invalid API credentials or non-historical target session via API: request rejected.
+    \item OpenF1 unreachable for unstored data: error notified and GUI menu unlocked.
+\end{itemize} \\ \hline
+\end{tabular}
+
+% -------------------- UC5 --------------------
+\clearpage
+\noindent\textbf{[UC5] - Request Live Session Data}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Request Live Session Data \\ \hline
+Actors & Paid Consumer; OpenF1. \\ \hline
+Entry Conditions & The consumer holds a paid account, is authenticated via GUI or API credentials, and targets an ongoing session. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item The consumer starts a live request via GUI (where only ongoing sessions are selectable) or via a persistent API subscription.
+    \item RacePulse ingests live data from OpenF1 and continuously streams filtered updates while the session remains live and the account stays paid.
+    \item Optionally, GUI users adjust filters through the collapsible panel without interrupting the stream.
+    \item When the consumer stops the stream, the session ends, or the account is downgraded, RacePulse closes the stream (and restores the full GUI menu).
+\end{enumerate} \\ \hline
+Exit Conditions & Live updates have been streamed for the subscription duration and the stream is cleanly closed. \\ \hline
+Exceptions &
+\begin{itemize}[nosep, leftmargin=1.2em, topsep=2pt, after=\vspace{2pt}]
+    \item Free account attempting live API access: access denied without affecting other consumers.
+    \item Invalid API credentials or non-live target session via API: request rejected.
+    \item OpenF1 feed outage: temporary interruption notified.
+\end{itemize} \\ \hline
+\end{tabular}
+
+% -------------------- UC6 --------------------
+\vspace{12pt}
+\noindent\textbf{[UC6] - Process Subscription Expiration}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Process Subscription Expiration \\ \hline
+Actors & Time (primary); Paid Consumer (notified); Payment System (if auto-renewal is enabled). \\ \hline
+Entry Conditions & A paid subscription reaches its monthly expiration date. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item Time triggers expiration handling.
+    \item If auto-renewal is enabled, RacePulse executes UC3 to charge the monthly fee; on success, the paid subscription is extended by one month and the consumer is notified.
+    \item If auto-renewal is disabled or the renewal payment fails (including when no payment method is stored), RacePulse downgrades the account to the free tier, terminates active live streams, keeps any stored payment method on file, and notifies the consumer.
+    \item Notifications are sent via email and shown in the GUI immediately if logged in, or at the next login.
+\end{enumerate} \\ \hline
+Exit Conditions & The subscription is either renewed for one month or downgraded to the free tier, and the consumer is notified. \\ \hline
+Exceptions & Renewal payment failure or missing payment method: handled by downgrading the account to the free tier and notifying the consumer. \\ \hline
+\end{tabular}
+
+% -------------------- UC7 --------------------
+\clearpage
+\noindent\textbf{[UC7] - Cancel Subscription Auto-Renewal}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Cancel Subscription Auto-Renewal \\ \hline
+Actors & Paid Consumer. \\ \hline
+Entry Conditions & The consumer holds a paid account with auto-renewal enabled and is in the GUI Account tab. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item The consumer requests to cancel auto-renewal.
+    \item RacePulse disables auto-renewal while keeping paid privileges active until the end of the current billing period, and confirms the scheduled downgrade date.
+\end{enumerate} \\ \hline
+Exit Conditions & Auto-renewal is disabled and paid access remains active until expiration. \\ \hline
+Exceptions & Auto-renewal already disabled: option unavailable; the scheduled downgrade date is displayed. \\ \hline
+\end{tabular}
+
+% -------------------- UC8 --------------------
+\vspace{12pt}
+\noindent\textbf{[UC8] - Manage Account Credentials}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Manage Account Credentials \\ \hline
+Actors & Consumer. \\ \hline
+Entry Conditions & The consumer is logged into the GUI and has opened the Account tab. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item The consumer either changes the login password (providing current and new password) or requests new API credentials.
+    \item RacePulse saves the new password or revokes the previous API key and issues new unique API credentials, confirming the update.
+\end{enumerate} \\ \hline
+Exit Conditions & The new login password or regenerated API credentials are active. \\ \hline
+Exceptions & Incorrect current password or invalid new password: change rejected and previous password kept. \\ \hline
+\end{tabular}
+
+% -------------------- UC9 --------------------
+\vspace{12pt}
+\noindent\textbf{[UC9] - Manage Payment Method}
+\vspace{2pt}
+
+\noindent\begin{tabular}{|p{0.23\textwidth}|p{0.71\textwidth}|}
+\hline
+Name & Manage Payment Method \\ \hline
+Actors & Consumer; Payment System. \\ \hline
+Entry Conditions & The consumer holds a free or paid account and is in the GUI Account tab. \\ \hline
+Event Flow &
+\begin{enumerate}[nosep, leftmargin=1.6em, topsep=2pt, after=\vspace{2pt}]
+    \item To add or replace a payment method, the consumer submits payment details; RacePulse forwards them to the Payment System for validation and storage, then confirms the update and refreshes the non-sensitive billing summary.
+    \item To remove a stored payment method, the consumer requests deletion; RacePulse instructs the Payment System to delete it, confirms removal, and refreshes the billing summary without altering the current tier or auto-renewal setting.
+\end{enumerate} \\ \hline
+Exit Conditions & The payment method is stored, replaced, or deleted in the Payment System and reflected in the billing summary. \\ \hline
+Exceptions &
+\begin{itemize}[nosep, leftmargin=1.2em, topsep=2pt, after=\vspace{2pt}]
+    \item Invalid payment details: rejected, previous billing state preserved.
+    \item No stored payment method: removal unavailable.
+    \item Payment System unavailable: error notified, previous state preserved.
+\end{itemize} \\ \hline
+\end{tabular}
+
+\clearpage
+\subsubsection{Sequence diagrams}
+The following five System Sequence Diagrams (SSDs) model \texttt{RacePulse} as a black-box \textit{System} lifeline interacting with consumers and external actors (\textit{OpenF1} and the \textit{Payment System}). Together they cover all nine use cases (UC1--UC9), with UC3 (\textit{Process Subscription Payment}) inlined inside SSD~1 and SSD~4. For clarity, standard validation and outage exceptions (e.g., duplicate registration fields in UC1, invalid API credentials or OpenF1 outages in UC4--UC5, and invalid password attempts in UC8) are omitted from the main interaction frames and documented in Section~3.2.2.
+
+% -------------------- SSD 1 --------------------
+\vspace{8pt}
+\begin{center}
+    \textbf{[UC1, UC2, UC3] Account Registration \& Upgrade (GUI)}
+\end{center}
+\vspace{-6pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{Images/AccountRegistrationUpgradeSSDV4.png}
+    \caption{SSD 1 -- Account Registration \& Upgrade (GUI)}
+    \label{fig:ssd-registration-upgrade}
+\end{figure}
+
+% -------------------- SSD 2 --------------------
+\clearpage
+\begin{center}
+    \textbf{[UC4, UC5] Request F1 Session Data (GUI)}
+\end{center}
+\vspace{-6pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.80\textheight, keepaspectratio]{Images/RequestF1DataGUISSDV5.png}
+    \caption{SSD 2 -- Request F1 Session Data (GUI)}
+    \label{fig:ssd-request-gui}
+\end{figure}
+
+% -------------------- SSD 3 --------------------
+\clearpage
+\begin{center}
+    \textbf{[UC4, UC5] Request F1 Session Data (API)}
+\end{center}
+\vspace{-6pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.80\textheight, keepaspectratio]{Images/RequestF1DataAPISSDV3.png}
+    \caption{SSD 3 -- Request F1 Session Data (API)}
+    \label{fig:ssd-request-api}
+\end{figure}
+
+% -------------------- SSD 4 --------------------
+\clearpage
+\begin{center}
+    \textbf{[UC3, UC6] Process Subscription Expiration}
+\end{center}
+\vspace{-6pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.80\textheight, keepaspectratio]{Images/SubscriptionExpirationSSDV3.png}
+    \caption{SSD 4 -- Process Subscription Expiration}
+    \label{fig:ssd-subscription-expiration}
+\end{figure}
+
+% -------------------- SSD 5 --------------------
+\clearpage
+\begin{center}
+    \textbf{[UC7, UC8, UC9] Account Management \& Cancel Auto-Renewal (GUI)}
+\end{center}
+\vspace{-6pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.80\textheight, keepaspectratio]{Images/AccountManagementGUISSDV2.png}
+    \caption{SSD 5 -- Account Management \& Cancel Auto-Renewal (GUI)}
+    \label{fig:ssd-account-management}
+\end{figure}
+
+\clearpage
+\subsubsection{Requirement mapping}
+Table~\ref{tab:req-map-1} shows, for each goal defined in Section~1.1.1, the functional requirements and domain assumptions that together ensure its satisfaction.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{0.42\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Requirements} & \textbf{Domain assumptions} \tabularnewline \hline
+\textbf{[G1]} Retrieve and reuse data about completed sessions & R1, R3--R9 & D1--D3, D5--D7, D10 \tabularnewline \hline
+\textbf{[G2]} Follow ongoing sessions in near real time & R4, R5, R10--R13 & D1, D3, D5--D7, D10 \tabularnewline \hline
+\textbf{[G3]} Obtain, keep, and end paid access & R1--R4, R14--R17, R20 & D1, D2, D4, D8--D10 \tabularnewline \hline
+\textbf{[G4]} Keep control over account access & R4, R5, R18, R19 & D1, D3 \tabularnewline \hline
+\end{tabular}
+\caption{Requirement mapping for goals G1--G4}
+\label{tab:req-map-1}
+\end{table}
+
+\subsection{Performance Requirements}
+RacePulse must deliver responsive interaction and low-latency telemetry streaming for both GUI and API consumers, particularly during peak Formula~1 sessions (qualifying and race weekends), when concurrent demand spikes simultaneously. Because \textit{OpenF1} serves high-frequency car telemetry and position updates at approximately 3.7~Hz (with driver interval updates roughly every 4~seconds) and enforces upstream rate limits, RacePulse ingests each live session feed once and fans it out internally rather than polling OpenF1 per consumer. As with any networked platform, end-to-end delivery times depend on the consumer's internet connection and on external provider availability (OpenF1 and the Payment System).
+
+\vspace{4pt}
+\begin{enumerate}[label={[PR\arabic*]}, leftmargin=1.5cm, labelwidth=1.1cm, align=left, itemsep=2.5pt, parsep=0pt, topsep=2pt]
+    \item \textbf{Interactive GUI and Authentication Latency:} Standard GUI navigation, login/logout, credential updates (password change and API key regeneration), and auto-renewal cancellation must respond within 1~second (95th percentile, excluding external network delays).
+    \item \textbf{Cached Historical Query Response:} Historical \textit{Data Requests} whose target \textit{Session Data} are already persisted in RacePulse must return initial results within 1~second for typical single-session queries (e.g., lap timings, intervals, weather, or race-control events) and within 3~seconds for full-race high-frequency telemetry or position datasets.
+    \item \textbf{Uncached Historical Query Response:} When requested historical data are not yet stored locally and must be retrieved from OpenF1, RacePulse must display a loading state (locking the GUI query menu) within 200~ms and serve the fetched dataset within 10~seconds (95th percentile), subject to OpenF1 response times and rate limits.
+    \item \textbf{Live Ingestion and Streaming Latency:} During \textit{LIVE} sessions, RacePulse should ingest incoming updates from OpenF1 (via push-based channels when available) with a median \texttt{ingestionLatency} (measured as \texttt{receivedByRacePulseAt} minus \texttt{recordedAt}) below 2~seconds, and forward filtered updates to connected paid GUI and API consumers within 500~ms of receipt.
+    \item \textbf{Dynamic Filter Update Latency:} When a paid consumer modifies query filters through the collapsible filter panel during an active GUI live stream, the updated filtering rules must take effect within 1~second without dropping or restarting the stream.
+    \item \textbf{Concurrency and Stream Isolation:} RacePulse must sustain at least 500 concurrent authenticated consumers (including at least 200 simultaneous live GUI/API subscriptions) during peak race sessions without exceeding the latency targets above, while rejecting unauthorized or free-tier live API requests without degrading active streams.
+    \item \textbf{Dataset Export Responsiveness:} Exporting a retrieved historical dataset from the GUI as CSV or JSON must begin streaming or downloading within 3~seconds for datasets up to 50\,000 records.
+    \item \textbf{Subscription Transition and Notification Timeliness:} When a paid subscription reaches its expiration date (\texttt{paidExpirationDate}) or receives a Payment System outcome, tier updates, live-stream termination on downgrade, and dispatch of email and in-GUI notifications must complete within 60~seconds.
+\end{enumerate}
+
+\subsection{Design Constraints}
+
+\subsubsection{Standards compliance}
+Because RacePulse processes personal account data, coordinates recurring subscription billing, and exposes programmatic data interfaces, it must comply with the following regulatory and technical standards:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2.5pt, parsep=0pt, topsep=3pt]
+    \item \textbf{Data Protection and Privacy (GDPR):} Personal data collected during registration and platform operation (name, surname, email address, username, password, and notification delivery records) must be processed in compliance with the General Data Protection Regulation (Regulation~(EU)~2016/679). Following the principle of data minimization, non-essential world attributes such as \texttt{isEntity} are neither collected nor persisted, and consumers are presented with a privacy notice during registration.
+    \item \textbf{Payment Security (PCI DSS):} Sensitive payment credentials entered during paid registration, upgrades, or payment method updates are forwarded directly to the external \textit{Payment System} for validation, storage, and recurring billing. RacePulse never stores raw card numbers or security codes, retaining only non-sensitive billing summaries and transaction outcomes (\texttt{paymentId}, \texttt{amount}, \texttt{timestamp}, and \texttt{isSuccessful}) to remain aligned with PCI~DSS obligations.
+    \item \textbf{Date and Time Format (ISO~8601):} All internal timestamps, session boundaries (\texttt{startTime}, \texttt{endTime}), telemetry records (\texttt{recordedAt}, \texttt{receivedByRacePulseAt}), expiration dates (\texttt{paidExpirationDate}), API payloads, and exported files must use ISO~8601 in Coordinated Universal Time (UTC), optionally converting to the consumer's local time zone for GUI display.
+    \item \textbf{Data Interchange Formats:} Historical dataset exports generated from the GUI and structured API payloads must adhere to RFC~4180 for CSV files and RFC~8259 for JSON documents to ensure compatibility with external analysis tools.
+    \item \textbf{Security and Transport Protocols:} All GUI, API, OpenF1, and Payment System traffic must use encrypted transport (HTTPS/TLS, including TLS-protected live streaming). Account passwords must be stored using strong cryptographic hashing rather than plaintext, and programmatic API endpoints must follow standard HTTP status semantics for authentication, authorization, and error reporting.
+\end{itemize}
+
+\subsubsection{Hardware limitations}
+RacePulse relies on networked consumer devices and cloud-hosted backend infrastructure, subject to the following baseline hardware and connectivity constraints:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2.5pt, parsep=0pt, topsep=3pt]
+    \item \textbf{Network Connectivity (Consumers):} GUI and API consumers require an active internet connection compatible with standard wired or wireless interfaces (e.g., IEEE~802.3 Ethernet, IEEE~802.11 Wi-Fi, or 4G/5G cellular) routed through a modem, router, or access point with sufficient stability to maintain persistent live streams and download CSV/JSON exports.
+    \item \textbf{Consumer Client Devices (GUI):} Devices running the RacePulse GUI should provide at least a dual-core processor, 4~GB of RAM (8~GB recommended when rendering dense full-race telemetry charts or sustained live streams), and a display resolution of at least 1280$\times$720 pixels (Full~HD, 1920$\times$1080, recommended to display the track map, timing tables, telemetry traces, and collapsible filter panel comfortably together).
+    \item \textbf{API Clients:} Programmatic clients require only networked compute hardware capable of issuing authenticated HTTPS requests, parsing JSON payloads, and sustaining persistent streaming connections where live subscriptions are used.
+    \item \textbf{Server and Storage Infrastructure:} Hosting hardware must provide expandable persistent storage to retain historical \textit{Session Data} across multiple Formula~1 seasons, synchronized system clocks (e.g., via NTP) so session-state transitions and monthly subscription expirations trigger accurately, and sufficient outbound bandwidth to ingest live feeds once and fan them out to concurrent paid consumers.
+\end{itemize}
+
+\subsubsection{Any other constraint}
+\begin{itemize}[leftmargin=1.1cm, itemsep=2.5pt, parsep=0pt, topsep=3pt]
+    \item \textbf{OpenF1 Scope and Upstream Terms:} RacePulse's data coverage is strictly bounded by the Formula~1 meetings, sessions, and metrics provided by \textit{OpenF1}. All ingestion logic must respect OpenF1's terms of use, service availability, and upstream request/connection limits. Historical data are available from 2023 onwards, and real-time data require a paid OpenF1 subscription. These constraints make shared single-feed live ingestion and local historical persistence mandatory.
+    \item \textbf{External Service Delegation:} Recurring payment validation, card storage, and billing must remain delegated to the external \textit{Payment System}, and renewal or downgrade email delivery depends on external mail infrastructure.
+    \item \textbf{Server-Side Tier and Lifecycle Enforcement:} Access rules differentiating \texttt{FREE} and \texttt{PAID} tiers, hiding or rejecting \texttt{SCHEDULED} sessions, restricting \texttt{LIVE} streams to \texttt{PAID} accounts, and immediately revoking regenerated API keys must be enforced on the server side for both GUI and API calls, never solely through disabled UI elements.
+    \item \textbf{Usability and Clarity:} The GUI must remain intuitive and uncluttered for both casual fans and technical analysts, clearly distinguishing \textit{Historical} and \textit{Live} modes, displaying the active tier and expiration/downgrade dates in the \textit{Account} tab, locking the query menu during unstored fetches, and allowing live filter updates through the collapsible panel without interrupting active transmission.
+    \item \textbf{Language and Terminology:} The GUI, API documentation, response schemas, error messages, and email notifications must be provided in English, preserving consistent Formula~1 terminology across RacePulse and OpenF1.
+\end{itemize}
+
+\clearpage
+\subsection{Software System Attributes}
+The following subsections define the key non-functional quality attributes that RacePulse must satisfy to operate reliably as a telemetry, historical-analysis, and subscription-based data platform.
+
+\subsubsection{Reliability}
+Because RacePulse manages long-lived subscriptions, persists historical Formula~1 datasets, and serves real-time streams, it must operate consistently without data corruption or cascading crashes. Account updates, subscription state transitions (\texttt{FREE} $\leftrightarrow$ \texttt{PAID}), payment outcomes, and API key rotations must execute atomically so partial failures never leave accounts in inconsistent states. Scheduled expiration checks triggered by \textit{Time} must be idempotent so restarts or retries never issue duplicate charges or skip downgrades. To protect persisted \textit{Session Data} and account records against hardware loss, the platform must maintain database replication and automated off-site backups with periodic restoration tests. Finally, external failures must degrade gracefully: if \textit{OpenF1} is unreachable during an unstored historical fetch, RacePulse notifies the consumer and unlocks the GUI query menu; if the external \textit{Payment System} is unavailable during payment management or upgrades, the previous billing summary and tier remain unchanged (while failed renewal attempts follow the downgrade flow defined in UC6).
+
+\subsubsection{Availability}
+RacePulse should achieve at least 99.5\% overall availability annually, increasing to 99.9\% during scheduled Formula~1 race weekends (free practice, qualifying, and race sessions), when live-streaming demand peaks. To eliminate single points of failure, core backend services (authentication, API gateway, live stream fan-out, and persistent storage) should run redundantly with automated health checks and failover, while ingesting each live OpenF1 feed once and distributing it internally so sudden traffic spikes do not overwhelm upstream rate limits. Planned maintenance and deployments must be scheduled outside active racing sessions. Overall service availability excludes outages attributable to external dependencies (\textit{OpenF1}, the \textit{Payment System}, or email delivery infrastructure); even during an upstream OpenF1 outage, RacePulse remains available for account management and for serving already-persisted historical datasets.
+
+\subsubsection{Security}
+Because RacePulse handles personal user data, subscription billing workflows, and authenticated programmatic access, security controls must enforce confidentiality, integrity, and least privilege across both GUI and API channels:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2.5pt, parsep=0pt, topsep=3pt]
+    \item \textbf{Authentication and Credential Protection:} User passwords must never be stored in plaintext or reversible encryption; they must be stored using a strong, salted adaptive cryptographic hashing algorithm. Unique \texttt{apiCredentials} authenticate programmatic requests independently of GUI sessions and must be immediately invalidated upon regeneration in the \textit{Account} tab.
+    \item \textbf{Authorization and Stream Isolation:} Tier rules (\texttt{FREE} vs.\ \texttt{PAID}) and session-lifecycle checks (\texttt{SCHEDULED} hidden/rejected, \texttt{LIVE} restricted to \texttt{PAID} accounts) must be enforced server-side on every request. Unauthorized or free-tier live API attempts must be rejected cleanly without affecting other connected consumers.
+    \item \textbf{Transport and Data Protection:} All communication with consumers (GUI, API, and live streams) and external services must use encrypted HTTPS/TLS connections. Under data minimization, world-only attributes such as \texttt{isEntity} are never acquired or stored, and raw card numbers or security codes are never retained by RacePulse, keeping only non-sensitive billing summaries and transaction records from the external \textit{Payment System}.
+    \item \textbf{Storage Integrity and Input Validation:} All query parameters, registration inputs, and external payloads must be validated and handled safely (e.g., via parameterized queries) to prevent injection attacks and unauthorized modification of stored \textit{Session Data} or account records. Because RacePulse does not execute user-submitted code, sandboxing of arbitrary code is not required.
+\end{itemize}
+
+\subsubsection{Maintainability}
+To support long-term evolution across Formula~1 seasons and potential changes in external APIs, RacePulse must follow a modular, loosely coupled architecture that isolates the \textit{OpenF1} ingestion adapter, the external \textit{Payment System} integration, the email notification component, authentication and tier-enforcement logic, persistent storage, and the GUI/API interfaces. All public API endpoints, data schemas, and internal modules must be clearly documented (e.g., via a versioned API specification), and operational metrics such as \texttt{ingestionLatency}, external error rates, and renewal outcomes should be logged systematically. An automated test suite comprising unit, integration, and regression tests---covering tier enforcement, session-status transitions, caching, and subscription expiration handling---must achieve at least 75\% coverage of the codebase (excluding UI code).
+
+\subsubsection{Portability}
+Because RacePulse exposes a web-based GUI alongside a standards-based programmatic API, consumers can access the platform across heterogeneous environments. The GUI must run without dedicated plug-ins on current versions of major web browsers (such as Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari) and adapt cleanly to desktop, laptop, tablet, and smartphone screens. Programmatic API clients communicate strictly over standard HTTPS, JSON (RFC~8259), and streaming protocols, while exported datasets use RFC~4180 CSV and JSON, ensuring interoperability across Windows, macOS, and Linux clients and analysis tools. On the deployment side, backend services should be packaged using platform-independent containers to allow migration across standard cloud or Linux hosting providers without hardware lock-in.
+
+
+% ==================== 4. FORMAL ANALYSIS USING ALLOY ====================
+\clearpage
+\section{Formal Analysis Using Alloy}
+For the formal analysis of \texttt{RacePulse}, we use Alloy~6 (with linear temporal logic operators) to model the evolution of accounts, subscriptions, API credentials, racing sessions, live streams, and historical data caching over discrete time steps. In particular, the model formalizes the critical access-control and lifecycle invariants across \textit{Free} and \textit{Paid} accounts, \textit{Scheduled}, \textit{Live}, and \textit{Historical} sessions, payment method removal (Scenario~7), auto-renewal cancellation and re-upgrade (Scenario~6), and API key revocation (Scenario~3). As an intentional abstraction, the boolean flag \texttt{cached} models on-demand local persistence triggered by historical queries (UC4) rather than continuous live-feed ingestion; purely presentational aspects (GUI styling, CSV/JSON export formatting, and notification wording) and rejected invalid inputs (which leave the state unchanged) are likewise abstracted away to keep the analysis focused and tractable.
+
+\subsection{Alloy Model}
+\begin{lstlisting}[style=alloyStyle]
+open util/boolean
+
+// ==================== SIGNATURES ====================
+
+abstract sig Tier {}
+one sig Free, Paid extends Tier {}
+
+abstract sig SessionStatus {}
+one sig Scheduled, Live, Historical extends SessionStatus {}
+
+sig ApiKey {}
+
+sig Session {
+    var status: one SessionStatus,
+    var cached: one Bool
+}
+
+sig Account {
+    var tier: one Tier,
+    var autoRenew: one Bool,
+    var hasPaymentMethod: one Bool,
+    var currentKey: one ApiKey,
+    var revokedKeys: set ApiKey,
+    var activeStreams: set Session
+}
+
+// ==================== FRAME & INITIAL PREDICATES ====================
+
+pred billingUnchanged {
+    tier' = tier
+    autoRenew' = autoRenew
+    hasPaymentMethod' = hasPaymentMethod
+}
+
+pred keysUnchanged {
+    currentKey' = currentKey
+    revokedKeys' = revokedKeys
+}
+
+pred sessionsUnchanged {
+    status' = status
+    cached' = cached
+}
+
+pred init {
+    // Active API keys are unique; no key or stream starts revoked/active
+    all disj a1, a2: Account | a1.currentKey != a2.currentKey
+    all a: Account | no a.revokedKeys and no a.activeStreams
+    // Free accounts never have auto-renewal enabled
+    all a: Account | a.tier = Free implies a.autoRenew.isFalse
+    // Only historical sessions may already be cached at startup
+    all s: Session | s.status != Historical implies s.cached.isFalse
+}
+
+// ==================== ACCOUNT & BILLING ACTIONS ====================
+
+// UC2: Upgrade Free -> Paid reusing a stored payment method
+pred upgradeWithStoredMethod [a: Account] {
+    a.tier = Free
+    a.hasPaymentMethod.isTrue
+    tier' = tier ++ (a -> Paid)
+    autoRenew' = autoRenew ++ (a -> True)
+    hasPaymentMethod' = hasPaymentMethod
+    keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC2: Upgrade Free -> Paid submitting and storing a new method
+pred upgradeWithNewMethod [a: Account] {
+    a.tier = Free
+    tier' = tier ++ (a -> Paid)
+    autoRenew' = autoRenew ++ (a -> True)
+    hasPaymentMethod' = hasPaymentMethod ++ (a -> True)
+    keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC9: Successfully add or replace a stored payment method
+pred addOrReplacePaymentMethod [a: Account] {
+    hasPaymentMethod' = hasPaymentMethod ++ (a -> True)
+    tier' = tier
+    autoRenew' = autoRenew
+    keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC9: Remove stored payment method (tier and autoRenew unchanged)
+pred removePaymentMethod [a: Account] {
+    a.hasPaymentMethod.isTrue
+    hasPaymentMethod' = hasPaymentMethod ++ (a -> False)
+    tier' = tier
+    autoRenew' = autoRenew
+    keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC7: Cancel auto-renewal (paid access kept until expiration)
+pred cancelAutoRenew [a: Account] {
+    a.tier = Paid
+    a.autoRenew.isTrue
+    autoRenew' = autoRenew ++ (a -> False)
+    tier' = tier
+    hasPaymentMethod' = hasPaymentMethod
+    keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC6: Expiration with auto-renewal ON and successful charge
+pred expireRenewSuccess [a: Account] {
+    a.tier = Paid
+    a.autoRenew.isTrue
+    a.hasPaymentMethod.isTrue
+    billingUnchanged and keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// UC6: Expiration downgrade (auto-renew OFF, no card, or charge failed)
+pred expireDowngrade [a: Account] {
+    a.tier = Paid
+    tier' = tier ++ (a -> Free)
+    autoRenew' = autoRenew ++ (a -> False)
+    // Atomically terminate all active live streams for this account
+    activeStreams' = activeStreams - (a <: activeStreams)
+    // Any stored payment method stays on file
+    hasPaymentMethod' = hasPaymentMethod
+    keysUnchanged and sessionsUnchanged
+}
+
+// UC8: Regenerate API key, revoking the previous key immediately
+pred regenerateApiKey [a: Account, newKey: ApiKey] {
+    newKey not in (Account.currentKey + Account.revokedKeys)
+    currentKey' = currentKey ++ (a -> newKey)
+    revokedKeys' = revokedKeys + (a -> a.currentKey)
+    billingUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// ==================== SESSION & DATA ACCESS ACTIONS ====================
+
+// Session transitions from Scheduled to Live
+pred startSession [s: Session] {
+    s.status = Scheduled
+    status' = status ++ (s -> Live)
+    cached' = cached
+    billingUnchanged and keysUnchanged
+    activeStreams' = activeStreams
+}
+
+// Session ends (Live -> Historical) and closes all streams on it
+pred endSession [s: Session] {
+    s.status = Live
+    status' = status ++ (s -> Historical)
+    activeStreams' = activeStreams - (activeStreams :> s)
+    cached' = cached
+    billingUnchanged and keysUnchanged
+}
+
+// UC5: Paid consumer opens a live stream using valid API credentials
+pred startLiveStream [a: Account, k: ApiKey, s: Session] {
+    k = a.currentKey
+    a.tier = Paid
+    s.status = Live
+    s not in a.activeStreams
+    activeStreams' = activeStreams + (a -> s)
+    billingUnchanged and keysUnchanged and sessionsUnchanged
+}
+
+// UC5: Consumer manually stops an active live stream
+pred stopLiveStream [a: Account, s: Session] {
+    s in a.activeStreams
+    activeStreams' = activeStreams - (a -> s)
+    billingUnchanged and keysUnchanged and sessionsUnchanged
+}
+
+// UC4: Consumer queries a historical session (fetches & caches if absent)
+pred requestHistorical [a: Account, k: ApiKey, s: Session] {
+    k = a.currentKey
+    s.status = Historical
+    cached' = cached ++ (s -> True)
+    status' = status
+    billingUnchanged and keysUnchanged
+    activeStreams' = activeStreams
+}
+
+// Idle step allowing infinite lasso traces to pause cleanly
+pred stutter {
+    billingUnchanged and keysUnchanged and sessionsUnchanged
+    activeStreams' = activeStreams
+}
+
+// ==================== TRACE EVOLUTION ====================
+
+fact traces {
+    init
+    always (
+        (some a: Account |
+            upgradeWithStoredMethod[a] or
+            upgradeWithNewMethod[a] or
+            addOrReplacePaymentMethod[a] or
+            removePaymentMethod[a] or
+            cancelAutoRenew[a] or
+            expireRenewSuccess[a] or
+            expireDowngrade[a]
+        ) or
+        (some a: Account, newKey: ApiKey | regenerateApiKey[a, newKey]) or
+        (some s: Session | startSession[s] or endSession[s]) or
+        (some a: Account, k: ApiKey, s: Session |
+            startLiveStream[a, k, s] or requestHistorical[a, k, s]
+        ) or
+        (some a: Account, s: Session | stopLiveStream[a, s]) or
+        stutter
+    )
+}
+
+// ==================== SAFETY & TEMPORAL ASSERTIONS ====================
+
+assert noFreeAccountHasLiveStream {
+    always (all a: Account | a.tier = Free implies no a.activeStreams)
+}
+
+assert onlyLiveSessionsAreStreamed {
+    always (all a: Account, s: a.activeStreams | s.status = Live)
+}
+
+assert noScheduledSessionCachedOrStreamed {
+    always (all s: Session |
+        s.status = Scheduled implies
+            (s.cached.isFalse and no (activeStreams.s))
+    )
+}
+
+assert apiKeysAreGloballyUnique {
+    always (all disj a1, a2: Account | a1.currentKey != a2.currentKey)
+}
+
+assert revokedKeysNeverReused {
+    always (all k: Account.revokedKeys | k not in Account.currentKey)
+}
+
+assert revokedKeysCannotAccessData {
+    always (all a: Account, k: a.revokedKeys, s: Session |
+        not startLiveStream[a, k, s] and not requestHistorical[a, k, s]
+    )
+}
+
+assert revocationIsMonotonic {
+    always (all a: Account, k: a.revokedKeys | after (k in a.revokedKeys))
+}
+
+assert sessionLifecycleIsMonotonic {
+    always (all s: Session |
+        (s.status = Scheduled implies
+            after (s.status in Scheduled + Live)) and
+        (s.status = Live implies
+            after (s.status in Live + Historical)) and
+        (s.status = Historical implies
+            after (s.status = Historical))
+    )
+}
+
+assert cachePersistence {
+    always (all s: Session |
+        s.cached.isTrue implies after (s.cached.isTrue)
+    )
+}
+
+assert downgradeTerminatesAllStreams {
+    always (all a: Account |
+        (a.tier = Paid and after (a.tier = Free))
+            implies after (no a.activeStreams)
+    )
+}
+
+assert autoRenewDisabledOnFree {
+    always (all a: Account | a.tier = Free implies a.autoRenew.isFalse)
+}
+
+// Check assertions in Alloy Analyzer 6.1.0
+check noFreeAccountHasLiveStream
+    for 6 but 3 Account, 2 Session, 8 steps
+check onlyLiveSessionsAreStreamed
+    for 6 but 3 Account, 2 Session, 8 steps
+check noScheduledSessionCachedOrStreamed
+    for 6 but 3 Account, 2 Session, 8 steps
+check apiKeysAreGloballyUnique
+    for 6 but 3 Account, 2 Session, 8 steps
+check revokedKeysNeverReused
+    for 6 but 3 Account, 2 Session, 8 steps
+check revokedKeysCannotAccessData
+    for 6 but 3 Account, 2 Session, 8 steps
+check revocationIsMonotonic
+    for 6 but 3 Account, 2 Session, 8 steps
+check sessionLifecycleIsMonotonic
+    for 6 but 3 Account, 2 Session, 8 steps
+check cachePersistence
+    for 6 but 3 Account, 2 Session, 8 steps
+check downgradeTerminatesAllStreams
+    for 6 but 3 Account, 2 Session, 8 steps
+check autoRenewDisabledOnFree
+    for 6 but 3 Account, 2 Session, 8 steps
+
+// ==================== SCENARIO WITNESS PREDICATES ====================
+
+// Scenario 7: remove card -> stream live -> downgrade closes stream
+pred scenarioMidStreamDowngrade {
+    some a: Account, s: Session |
+        a.tier = Paid and a.autoRenew.isTrue and
+        a.hasPaymentMethod.isTrue and s.status = Live and
+        eventually (
+            a.hasPaymentMethod.isFalse and a.tier = Paid and
+            a.autoRenew.isTrue and s not in a.activeStreams and
+            after eventually (
+                s in a.activeStreams and
+                after eventually (
+                    a.tier = Free and no a.activeStreams and
+                    a.hasPaymentMethod.isFalse
+                )
+            )
+        )
+}
+
+// Scenario 3 & 1: rotate key -> Live -> stream -> Historical -> cache
+pred scenarioKeyRotationAndHistorical {
+    some a: Account, s: Session |
+        a.tier = Paid and s.status = Scheduled and s.cached.isFalse and
+        eventually (
+            some a.revokedKeys and s.status = Scheduled and
+            after eventually (
+                s in a.activeStreams and
+                after eventually (
+                    s.status = Historical and no a.activeStreams and
+                    after eventually (s.cached.isTrue)
+                )
+            )
+        )
+}
+
+// Scenario 6: cancel auto-renew -> downgrade (card kept) -> re-upgrade
+pred scenarioCancelThenReUpgrade {
+    some a: Account |
+        a.tier = Paid and a.autoRenew.isTrue and
+        a.hasPaymentMethod.isTrue and
+        eventually (
+            a.tier = Paid and a.autoRenew.isFalse and
+            a.hasPaymentMethod.isTrue and
+            eventually (
+                a.tier = Free and a.autoRenew.isFalse and
+                a.hasPaymentMethod.isTrue and
+                eventually (
+                    a.tier = Paid and a.autoRenew.isTrue and
+                    a.hasPaymentMethod.isTrue
+                )
+            )
+        )
+}
+
+run scenarioMidStreamDowngrade
+    for 4 but 2 Account, 2 Session, 8 steps
+run scenarioKeyRotationAndHistorical
+    for 4 but 2 Account, 2 Session, 8 steps
+run scenarioCancelThenReUpgrade
+    for 4 but 2 Account, 2 Session, 8 steps
+\end{lstlisting}
+
+\clearpage
+\subsection{Analyzed Properties and Scenarios}
+The eleven assertions in the model formalize the core safety and temporal guarantees of \texttt{RacePulse}, summarized in Table~\ref{tab:alloy-assertions}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{\dimexpr0.44\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.12\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.44\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\hline
+\textbf{Assertion} & \textbf{Type} & \textbf{Guaranteed Property} \tabularnewline \hline
+\texttt{noFreeAccountHasLiveStream} & Safety & Free accounts never hold active live streams. \tabularnewline \hline
+\texttt{onlyLiveSessionsAreStreamed} & Safety & Active live streams target only \textit{Live} sessions. \tabularnewline \hline
+\texttt{noScheduledSessionCachedOrStreamed} & Safety & \textit{Scheduled} sessions are never cached or streamed. \tabularnewline \hline
+\texttt{apiKeysAreGloballyUnique} & Safety & No two accounts ever share the same active API key. \tabularnewline \hline
+\texttt{revokedKeysNeverReused} & Safety & A revoked API key never becomes active again. \tabularnewline \hline
+\texttt{revokedKeysCannotAccessData} & Safety & A revoked key can neither open a stream nor query data. \tabularnewline \hline
+\texttt{revocationIsMonotonic} & Temporal & Once revoked, a key stays revoked in all future states. \tabularnewline \hline
+\texttt{sessionLifecycleIsMonotonic} & Temporal & Sessions progress \textit{Scheduled} $\rightarrow$ \textit{Live} $\rightarrow$ \textit{Historical}. \tabularnewline \hline
+\texttt{cachePersistence} & Temporal & Once stored locally, a historical session stays cached. \tabularnewline \hline
+\texttt{downgradeTerminatesAllStreams} & Temporal & \textit{Paid} $\rightarrow$ \textit{Free} closes all active streams atomically. \tabularnewline \hline
+\texttt{autoRenewDisabledOnFree} & Safety & Free accounts never have auto-renewal enabled. \tabularnewline \hline
+\end{tabular}
+\caption{Summary of verified Alloy safety and temporal assertions}
+\label{tab:alloy-assertions}
+\end{table}
+
+The assertion \texttt{revokedKeysCannotAccessData} checks that no revoked API key can be used to open a live stream or to query historical data. The three \texttt{run} commands confirm that the key multi-step journeys---mid-stream downgrade after payment method removal, API key rotation followed by live streaming and historical caching, and auto-renewal cancellation followed by re-upgrade using the retained card---are realizable traces within the bounded scope.
+
+\subsection{Examples}
+
+% ==================== 5. EFFORT SPENT ====================
+\clearpage
+\section{Effort Spent}
+
+% ==================== BIBLIOGRAPHY ====================
+\clearpage
+\phantomsection
+\addtocontents{toc}{\protect\vspace{16pt}}
+\addcontentsline{toc}{section}{Bibliography}
+\section*{Bibliography}
+
+% ==================== LIST OF FIGURES ====================
+\clearpage
+\phantomsection
+\addtocontents{toc}{\protect\vspace{12pt}}
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+
+% ==================== LIST OF TABLES ====================
+\clearpage
+\phantomsection
+\addtocontents{toc}{\protect\vspace{12pt}}
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+
+
+\end{document}
